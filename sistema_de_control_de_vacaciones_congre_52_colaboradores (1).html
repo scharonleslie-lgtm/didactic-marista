@@ -1,0 +1,2301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dirección de Talento Humano — CONGRE | Control Ejecutivo de Vacaciones (52 Colaboradores)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js para analítica gerencial -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            exec: {
+              navy: '#0F172A',
+              slate: '#1E293B',
+              blue: '#1D4ED8',
+              emerald: '#059669',
+              amber: '#D97706',
+              crimson: '#DC2626',
+              bg: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .tab-panel {
+      animation: fadeSlide 0.22s ease-out;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+
+    /* Estilos limpios de impresión para Directorio / PDF */
+    @media print {
+      @page {
+        size: landscape;
+        margin: 10mm;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #0F172A !important;
+        font-size: 9.5pt !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-shadow-none {
+        box-shadow: none !important;
+        border: 1px solid #CBD5E1 !important;
+      }
+      header {
+        background-color: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .badge-print {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        font-size: 7.5pt !important;
+      }
+      th, td {
+        padding: 4px 5px !important;
+        border-bottom: 1px solid #CBD5E1 !important;
+      }
+      tr {
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Contenedor de Notificaciones Flotantes -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- ===================================================================== -->
+  <!-- ENCABEZADO CORPORATIVO EJECUTIVO                                      -->
+  <!-- ===================================================================== -->
+  <header class="bg-[#0F172A] text-white shadow-lg border-b border-[#1E293B]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Identidad Institucional -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-11 h-11 rounded-xl bg-[#1E293B] border border-slate-700 flex items-center justify-center shrink-0">
+            <svg class="w-6 h-6 text-[#059669]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-emerald-400 bg-slate-900/90 px-2.5 py-0.5 rounded border border-emerald-500/30">
+                Dirección de Talento Humano — CONGRE
+              </span>
+              <span class="text-[11px] font-medium text-slate-300 bg-[#1E293B] px-2.5 py-0.5 rounded border border-slate-700">
+                L.G.T. Art. 44 • D.S. 17288 • Art. 33 D.S. 224
+              </span>
+            </div>
+            <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-white mt-1">
+              Sistema Ejecutivo de Control de Vacaciones y Pasivo Laboral — CONGRE
+            </h1>
+            <p class="text-xs text-slate-300 mt-0.5">
+              Base Completa Auditada (<span class="font-semibold text-white">52 Colaboradores</span>: Cochabamba &amp; Santa Cruz) • Planilla <span class="font-mono-num text-slate-200">CONGRE 08-26.xlsx</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Estado de Sincronización y Fecha de Corte -->
+        <div class="flex flex-wrap items-center gap-3 self-start lg:self-center">
+          <div id="sync-indicator" class="no-print flex items-center gap-2 text-xs font-medium text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-lg">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="sync-text">Sincronizado</span>
+          </div>
+          <div class="bg-[#1E293B] border border-slate-700 px-3.5 py-2 rounded-xl text-right">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Fecha de Corte Gerencial</div>
+            <div class="text-sm font-bold text-white font-mono-num flex items-center gap-1.5 justify-end">
+              <svg class="w-4 h-4 text-[#D97706]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              26/11/2026
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navegación Principal -->
+      <div class="mt-5 pt-3 border-t border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 no-print">
+        <nav class="flex flex-wrap gap-1.5" role="tablist">
+          <button onclick="switchTab('dashboard')" id="tab-btn-dashboard"
+            class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all bg-white text-[#0F172A] shadow-sm cursor-pointer">
+            <svg class="w-4 h-4 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1V5zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 15a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H5a1 1 0 01-1-1v-4zm10 0a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+            </svg>
+            Dashboard Gerencial
+          </button>
+
+          <button onclick="switchTab('matriz')" id="tab-btn-matriz"
+            class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-[#1E293B] cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            Matriz de Control y Actualización
+            <span id="badge-emp-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-800 text-slate-200 font-mono-num">52</span>
+          </button>
+
+          <button onclick="switchTab('bitacora')" id="tab-btn-bitacora"
+            class="tab-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all text-slate-300 hover:text-white hover:bg-[#1E293B] cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+            </svg>
+            Bitácora Auditable y Marco Legal
+            <span id="badge-log-count" class="px-2 py-0.5 text-xs rounded-full bg-slate-800 text-slate-200 font-mono-num">1</span>
+          </button>
+        </nav>
+
+        <!-- Botones de Acción Rápida -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openNewEmployeeModal()"
+            class="px-3.5 py-2 bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-lg shadow-md shadow-emerald-950/30 border border-emerald-400/40 flex items-center gap-1.5 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+            + Agregar Trabajador
+          </button>
+          <button onclick="openBulkImportModal()"
+            class="px-3 py-2 bg-[#1E293B] hover:bg-slate-700 text-emerald-300 hover:text-white text-xs sm:text-sm font-semibold rounded-lg border border-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+            Importar Lote
+          </button>
+          <button onclick="openLicenseModal()"
+            class="px-3.5 py-2 bg-[#1D4ED8] hover:bg-blue-600 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Registrar Licencia
+          </button>
+          <button onclick="exportCSV()"
+            class="px-3 py-2 bg-[#1E293B] hover:bg-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-medium rounded-lg border border-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            CSV
+          </button>
+          <button onclick="window.print()"
+            class="px-3 py-2 bg-[#1E293B] hover:bg-slate-700 text-slate-200 hover:text-white text-xs sm:text-sm font-medium rounded-lg border border-slate-700 flex items-center gap-1.5 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            Imprimir
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CUERPO PRINCIPAL                                                      -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 1: DASHBOARD GERENCIAL                                      -->
+    <!-- =================================================================== -->
+    <section id="view-dashboard" class="tab-panel space-y-6">
+
+      <!-- 4 TARJETAS KPI EJECUTIVAS -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+        <!-- KPI 1: Total Plantilla Activa -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Plantilla Activa</p>
+              <div class="flex items-baseline gap-2 mt-1.5">
+                <h3 id="kpi-total-emp" class="text-3xl font-extrabold text-[#0F172A] font-mono-num">52</h3>
+                <span class="text-xs font-semibold text-slate-500">colaboradores</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-blue-50 text-[#1D4ED8]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>Sedes:</span>
+              <span id="kpi-sedes-split" class="font-bold text-[#0F172A] font-mono-num">23 CBBA / 29 SCZ</span>
+            </div>
+            <div class="flex justify-between text-slate-500">
+              <span>Derecho activo:</span>
+              <span id="kpi-rights-split" class="font-semibold text-[#1D4ED8] font-mono-num">49 activos / 3 carencia</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 2: Bolsa Total Disponible -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Bolsa Total Disponible</p>
+              <div class="flex items-baseline gap-2 mt-1.5">
+                <h3 id="kpi-available-days" class="text-3xl font-extrabold text-[#D97706] font-mono-num">1,190</h3>
+                <span class="text-xs font-semibold text-slate-500">días hábiles</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-amber-50 text-[#D97706]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>Bolsa bruta (Derecho + Ant.):</span>
+              <span id="kpi-gross-days" class="font-bold text-[#0F172A] font-mono-num">1,190 días</span>
+            </div>
+            <div class="flex justify-between text-slate-500">
+              <span>Promedio por trabajador activo:</span>
+              <span id="kpi-avg-days" class="font-semibold text-slate-700 font-mono-num">24.3 días</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 3: Días Gozados y Tasa de Ejecución -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Días Gozados en Gestión</p>
+              <div class="flex items-baseline gap-2 mt-1.5">
+                <h3 id="kpi-taken-days" class="text-3xl font-extrabold text-[#059669] font-mono-num">0</h3>
+                <span class="text-xs font-semibold text-slate-500">días ejecutados</span>
+              </div>
+            </div>
+            <div class="p-2.5 rounded-lg bg-emerald-50 text-[#059669]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100">
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-600">Tasa de ejecución:</span>
+              <span id="kpi-exec-rate" class="font-bold text-[#059669] font-mono-num">0.0%</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+              <div id="kpi-exec-bar" class="bg-[#059669] h-2 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4: Pasivo Vacacional Pendiente (Bs) -->
+        <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-1.5 h-full bg-[#DC2626]"></div>
+          <div class="flex items-start justify-between">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pasivo Vacacional Pendiente</p>
+              <h3 id="kpi-liability-total" class="text-2xl sm:text-[26px] font-extrabold text-[#0F172A] mt-1.5 font-mono-num">
+                Bs 314,511.50
+              </h3>
+            </div>
+            <div class="p-2.5 rounded-lg bg-red-50 text-[#DC2626] shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 space-y-1 text-xs">
+            <div class="flex justify-between text-slate-600">
+              <span>Cochabamba:</span>
+              <span id="kpi-liab-cbba" class="font-bold text-[#0F172A] font-mono-num">Bs 160,789.10</span>
+            </div>
+            <div class="flex justify-between text-slate-600">
+              <span>Santa Cruz:</span>
+              <span id="kpi-liab-scz" class="font-bold text-[#1D4ED8] font-mono-num">Bs 153,722.40</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FILA DE 3 GRÁFICOS ANALÍTICOS -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Gráfico 1: Distribución por Tramo de Antigüedad L.G.T. -->
+        <div class="lg:col-span-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">Tramos de Antigüedad L.G.T.</h2>
+            <p class="text-xs text-slate-500">Distribución de personal y bolsa de días por escala legal</p>
+          </div>
+          <div class="relative h-56 w-full my-3">
+            <canvas id="chart-brackets"></canvas>
+          </div>
+          <div id="brackets-legend" class="space-y-1.5 pt-3 border-t border-slate-100 text-xs">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <!-- Gráfico 2: Comparativa por Sede (Cochabamba vs Santa Cruz) -->
+        <div class="lg:col-span-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">Comparativa Regional por Sede</h2>
+            <p class="text-xs text-slate-500">Cochabamba vs. Santa Cruz: Días disponibles y Pasivo (Bs)</p>
+          </div>
+          <div class="relative h-56 w-full my-3">
+            <canvas id="chart-sedes"></canvas>
+          </div>
+          <div id="sedes-summary-cards" class="grid grid-cols-2 gap-2.5 pt-3 border-t border-slate-100 text-xs">
+            <!-- Dinámico -->
+          </div>
+        </div>
+
+        <!-- Gráfico 3: Top 10 Mayor Pasivo Vacacional (Bs) -->
+        <div class="lg:col-span-4 bg-white rounded-xl p-5 shadow-sm border border-slate-200 print-shadow-none flex flex-col justify-between">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-[#0F172A]">Top 10 Mayor Pasivo Individual (Bs)</h2>
+            <p class="text-xs text-slate-500">Colaboradores con mayor provisión financiera pendiente</p>
+          </div>
+          <div class="relative h-72 w-full mt-2">
+            <canvas id="chart-top10"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL EJECUTIVO DE ALERTAS PREVENTIVAS (ART. 33 D.S. 224) -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 print-shadow-none space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2.5 rounded-xl bg-red-50 text-[#DC2626]">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-[#0F172A]">Panel Ejecutivo de Alertas Preventivas y Cumplimiento Legal (Art. 33 D.S. 224)</h2>
+              <p class="text-xs text-slate-500">Monitoreo automático de vencimientos de gestión, cambios de escala salarial/vacacional e ingresos recientes</p>
+            </div>
+          </div>
+          <span class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700 self-start sm:self-center">
+            Corte: 26/11/2026
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-5" id="executive-alerts-grid">
+          <!-- Renderizado dinámico de las 3 tarjetas de alerta gerencial -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 2: MATRIZ DE CONTROL Y ACTUALIZACIÓN (52 COLABORADORES)     -->
+    <!-- =================================================================== -->
+    <section id="view-matriz" class="tab-panel hidden space-y-5">
+
+      <!-- Barra de Herramientas y Filtros -->
+      <div class="bg-white rounded-xl p-4 sm:p-5 shadow-sm border border-slate-200 print-shadow-none space-y-4">
+        <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-3 no-print">
+          <!-- Filtros -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 flex-1">
+            <!-- Búsqueda -->
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              <input type="text" id="filter-search" oninput="renderMatrixTable()" placeholder="Buscar nombre, C.I. o cargo..."
+                class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white" />
+            </div>
+
+            <!-- Filtro Sede -->
+            <select id="filter-sede" onchange="renderMatrixTable()"
+              class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium text-slate-700">
+              <option value="ALL">Sede: Todas</option>
+              <option value="Cochabamba">Cochabamba</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="OTRA">Otras Sedes</option>
+            </select>
+
+            <!-- Filtro Tramo L.G.T. -->
+            <select id="filter-tramo" onchange="renderMatrixTable()"
+              class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium text-slate-700">
+              <option value="ALL">Tramo L.G.T.: Todos</option>
+              <option value="10+ años">10+ años (30 días)</option>
+              <option value="5 a 9 años">5 a 9 años (20 días)</option>
+              <option value="1 a 4 años">1 a 4 años (15 días)</option>
+              <option value="< 1 año (Sin derecho)">&lt; 1 año (Carencia / 0 días)</option>
+            </select>
+
+            <!-- Filtro Estado de Saldo -->
+            <select id="filter-estado" onchange="renderMatrixTable()"
+              class="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium text-slate-700">
+              <option value="ALL">Estado: Todos</option>
+              <option value="CRITICO">Crítico (≥ 20 días disp.)</option>
+              <option value="MODERADO">Moderado (10 - 19 días disp.)</option>
+              <option value="ALDIA">Al día (&lt; 10 días disp.)</option>
+              <option value="CARENCIA">Sin derecho (&lt; 1 año)</option>
+            </select>
+          </div>
+
+          <!-- Botones de Acción de Matriz -->
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button onclick="openNewEmployeeModal()"
+              class="px-3.5 py-2 bg-[#059669] hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-lg shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+              </svg>
+              + Agregar Trabajador
+            </button>
+            <button onclick="openBulkImportModal()"
+              class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-[#0F172A] border border-slate-300 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-1.5 transition-all cursor-pointer">
+              <svg class="w-4 h-4 text-[#1D4ED8]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+              </svg>
+              Importar Lote (CSV/Texto)
+            </button>
+            <button onclick="openLicenseModal()"
+              class="px-3.5 py-2 bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm flex items-center gap-1.5 transition-all cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+              </svg>
+              Registrar Licencia
+            </button>
+          </div>
+        </div>
+
+        <!-- Leyenda de Semáforo y Ayuda Rápida -->
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+          <div class="flex flex-wrap items-center gap-4">
+            <span class="font-bold text-[#0F172A]">Semáforo de Saldo:</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#DC2626]"></span>Crítico (≥ 20d)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#D97706]"></span>Moderado (10-19d)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#059669]"></span>Al día (&lt; 10d)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Sin derecho (&lt; 1 año)</span>
+          </div>
+          <div class="text-slate-500">
+            Edite <strong>Saldo Ant.</strong> o <strong>Días Tomados</strong> directamente en la fila, o use <strong>Registrar</strong> para emitir papeleta.
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabla Completa de 52 Colaboradores -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-[#0F172A] text-white text-[10px] sm:text-[11px] uppercase tracking-wider font-semibold">
+                <th class="py-3 px-2.5 text-center">N°</th>
+                <th class="py-3 px-2.5">C.I. / Exp</th>
+                <th class="py-3 px-3">Nombre Completo &amp; Cargo</th>
+                <th class="py-3 px-2.5">Sede</th>
+                <th class="py-3 px-2 text-center">Jorn.</th>
+                <th class="py-3 px-2.5">Ingreso &amp; Antig.</th>
+                <th class="py-3 px-2.5">Tramo Legal</th>
+                <th class="py-3 px-2 text-center">Der. Anual</th>
+                <th class="py-3 px-2 text-center">Saldo Ant.</th>
+                <th class="py-3 px-2.5 text-center">Días Tomados</th>
+                <th class="py-3 px-2 text-center">Saldo Disp.</th>
+                <th class="py-3 px-2.5 text-right">Total Ganado Ref.</th>
+                <th class="py-3 px-2.5 text-right">Valor Día</th>
+                <th class="py-3 px-3 text-right">Pasivo Pendiente</th>
+                <th class="py-3 px-2.5 text-center">Estado</th>
+                <th class="py-3 px-2.5 text-center no-print">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="matrix-tbody" class="divide-y divide-slate-200 text-xs">
+              <!-- Filas dinámicas -->
+            </tbody>
+            <tfoot id="matrix-tfoot" class="bg-slate-100 border-t-2 border-[#0F172A] font-bold text-[#0F172A] text-xs">
+              <!-- Totales consolidados dinámicos -->
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PESTAÑA 3: BITÁCORA AUDITABLE Y MARCO LEGAL                         -->
+    <!-- =================================================================== -->
+    <section id="view-bitacora" class="tab-panel hidden space-y-6">
+
+      <!-- Cabecera de Bitácora y Controles -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 print-shadow-none flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-[#0F172A]">Bitácora Auditable de Movimientos de Vacaciones</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Trazabilidad completa de papeletas de vacación, ajustes de gestiones anteriores e incorporaciones de personal.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 no-print">
+          <button onclick="exportCSV()"
+            class="px-4 py-2 bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-lg shadow-sm flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+            </svg>
+            Descargar Planilla CSV (52 Reg.)
+          </button>
+
+          <button onclick="openResetModal()"
+            class="px-4 py-2 bg-white hover:bg-red-50 text-[#DC2626] border border-red-200 text-xs sm:text-sm font-semibold rounded-lg flex items-center gap-2 transition-all cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            Restablecer Valores Iniciales
+          </button>
+        </div>
+      </div>
+
+      <!-- Tabla Cronológica de Bitácora -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden print-shadow-none">
+        <div class="px-6 py-3.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#0F172A]">Historial Cronológico de Auditoría</h3>
+          <span id="logs-counter-text" class="text-xs font-semibold text-slate-500">1 registro</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-slate-100 text-slate-600 text-[11px] uppercase tracking-wider font-bold border-b border-slate-200">
+                <th class="py-3 px-4">Fecha / Hora</th>
+                <th class="py-3 px-4">Colaborador (Sede)</th>
+                <th class="py-3 px-4">Tipo de Movimiento</th>
+                <th class="py-3 px-4">Detalle / Fechas</th>
+                <th class="py-3 px-4 text-center">Días</th>
+                <th class="py-3 px-4 text-center">Saldo Resultante</th>
+                <th class="py-3 px-4">Observación / N° Papeleta</th>
+              </tr>
+            </thead>
+            <tbody id="logs-tbody" class="divide-y divide-slate-200 text-xs">
+              <!-- Dinámico -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Cuadro Resumen de Normativa Laboral Boliviana Aplicada -->
+      <div class="bg-white rounded-xl p-6 shadow-sm border border-slate-200 print-shadow-none space-y-4">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-lg bg-blue-50 text-[#1D4ED8]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 6l3 1m0 0l-3 9a5.002 5.002 0 006.001 0M6 7l3 9M6 7l6-2m6 2l3-1m-3 1l-3 9a5.002 5.002 0 006.001 0M18 7l3 9m-3-9l-6-2m0-2v2m0 16V5m0 16H9m3 0h3" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-[#0F172A]">Marco Normativo y Criterios Contables Aplicados (Bolivia)</h3>
+            <p class="text-xs text-slate-500">Fundamento legal que rige el cálculo de derechos, saldos y provisiones de la institución</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-[#0F172A] uppercase tracking-wider">1. Escala de Vacaciones (L.G.T. Art. 44 / D.S. 17288)</div>
+            <ul class="list-disc pl-4 space-y-1 text-slate-600">
+              <li><strong>Menor a 1 año:</strong> Período de carencia legal (0 días exigibles hasta cumplir el primer aniversario).</li>
+              <li><strong>De 1 a 4 años cumplidos:</strong> 15 días hábiles anuales.</li>
+              <li><strong>De 5 a 9 años cumplidos:</strong> 20 días hábiles anuales.</li>
+              <li><strong>De 10 años cumplidos en adelante:</strong> 30 días hábiles anuales.</li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-[#0F172A] uppercase tracking-wider">2. Prohibición de Acumulación y Compensación (Art. 33 D.S. 224)</div>
+            <p class="text-slate-600 leading-relaxed">
+              Conforme al Art. 33 del Decreto Reglamentario de la L.G.T., las vacaciones <strong>no son acumulables</strong> salvo acuerdo mutuo por escrito y únicamente hasta un máximo de <strong>dos (2) gestiones consecutivas</strong>. Asimismo, está prohibida su compensación en dinero mientras subsista la relación laboral, procediendo el pago en efectivo únicamente por desvinculación laboral (duodécimas o gestiones vencidas).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+            <div class="font-bold text-[#0F172A] uppercase tracking-wider">3. Valuación del Pasivo Vacacional</div>
+            <p class="text-slate-600 leading-relaxed">
+              La provisión financiera se determina dividiendo el <strong>Total Ganado mensual de referencia</strong> entre <strong>30 días comerciales</strong> para obtener el Valor Día (Bs), multiplicado por el <strong>Saldo Disponible de días hábiles</strong> a la fecha de corte (<strong>26/11/2026</strong>). Los 3 colaboradores en período de carencia tienen 0 días disponibles y Bs 0.00 de pasivo exigible al corte.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- PIE DE PÁGINA -->
+  <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-xs text-slate-500">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2">
+      <div>
+        <strong>Dirección de Talento Humano — CONGRE</strong> • Reporte Gerencial de Control de Vacaciones (52 Colaboradores)
+      </div>
+      <div class="font-mono-num">
+        Normativa Boliviana Vigente • Fecha de Corte: 26/11/2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: INCORPORAR / EDITAR COLABORADOR CON VISTA PREVIA EN VIVO     -->
+  <!-- ===================================================================== -->
+  <div id="modal-new-emp" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/65 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-2xl w-full overflow-hidden my-auto">
+      <div class="bg-[#0F172A] px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-lg bg-emerald-500/20 text-emerald-400">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
+            </svg>
+          </div>
+          <div>
+            <h3 id="modal-emp-title" class="text-base font-bold">+ Registrar Nuevo Trabajador</h3>
+            <p class="text-xs text-slate-300">Cálculo automático de antigüedad, escala L.G.T. Art. 44 y provisión financiera al 26/11/2026</p>
+          </div>
+        </div>
+        <button onclick="closeNewEmployeeModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <form id="form-new-emp" onsubmit="handleNewEmployeeSubmit(event, false)" class="p-6 space-y-4">
+        <input type="hidden" id="edit-emp-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Apellidos y Nombres *</label>
+            <input type="text" id="new-nombre" required placeholder="Ej: Perez Mamani Carlos Alberto"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">C.I. / Extensión *</label>
+            <input type="text" id="new-ci" required placeholder="Ej: 6543210 SC"
+              class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white uppercase" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Departamento / Sede *</label>
+            <select id="new-depto" onchange="toggleCustomSedeInput()" required
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium">
+              <option value="Cochabamba">Cochabamba</option>
+              <option value="Santa Cruz">Santa Cruz</option>
+              <option value="La Paz">La Paz</option>
+              <option value="Oruro">Oruro</option>
+              <option value="Potosí">Potosí</option>
+              <option value="Tarija">Tarija</option>
+              <option value="Chuquisaca">Chuquisaca</option>
+              <option value="Beni">Beni</option>
+              <option value="Pando">Pando</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Carga Horaria *</label>
+            <select id="new-hrs" required
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium">
+              <option value="8">Tiempo Completo (8 hrs)</option>
+              <option value="4">Medio Tiempo (4 hrs)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Fecha de Ingreso *</label>
+            <input type="date" id="new-ingreso" max="2026-11-26" required onchange="previewNewEmpCalc()"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-medium" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Cargo / Puesto *</label>
+            <input type="text" id="new-cargo" required placeholder="Ej: PROFESOR"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] uppercase" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Haber Básico (Bs) *</label>
+            <input type="number" id="new-basico" step="0.01" min="0" required placeholder="3300.00" oninput="syncRefSalaryIfEmpty()"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-mono-num" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Total Ganado Ref. (Bs) *</label>
+            <input type="number" id="new-salario-ref" step="0.01" min="0" required placeholder="5082.00" oninput="previewNewEmpCalc()"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-mono-num" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Saldo Gestiones Anteriores (días)</label>
+            <input type="number" id="new-saldo-ant" step="0.5" min="0" max="90" value="0" oninput="previewNewEmpCalc()"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-mono-num" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Días Ya Gozados en Gestión (días)</label>
+            <input type="number" id="new-dias-tomados" step="0.5" min="0" max="90" value="0" oninput="previewNewEmpCalc()"
+              class="w-full px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] font-mono-num" />
+          </div>
+        </div>
+
+        <!-- Vista Previa de Cálculo Legal en Vivo -->
+        <div id="new-emp-preview" class="p-4 rounded-xl bg-slate-900 text-white border border-slate-700 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Vista Previa de Cálculo Legal en Vivo (L.G.T. Art. 44 / D.S. 17288)</span>
+            <span class="text-[11px] text-slate-400 font-mono-num">Corte: 26/11/2026</span>
+          </div>
+          <div id="new-emp-preview-body" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
+            <div class="col-span-full text-slate-300">
+              Complete la <strong>Fecha de Ingreso</strong> y el <strong>Total Ganado Ref.</strong> para visualizar antigüedad, escala legal, próximo aniversario y provisión financiera.
+            </div>
+          </div>
+        </div>
+
+        <div id="new-emp-error" class="hidden p-3 rounded-xl bg-red-50 border border-red-200 text-xs font-semibold text-[#DC2626]"></div>
+
+        <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-end gap-2.5">
+          <button type="button" onclick="closeNewEmployeeModal()"
+            class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+            Cancelar
+          </button>
+          <button type="button" id="btn-save-and-add" onclick="submitNewEmployeeWithStay()"
+            class="px-4 py-2 bg-[#1D4ED8] hover:bg-blue-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">
+            Guardar y agregar otro
+          </button>
+          <button type="submit" id="btn-save-emp-main"
+            class="px-5 py-2 bg-[#059669] hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm cursor-pointer">
+            Registrar en Planilla
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: IMPORTACIÓN MASIVA DE TRABAJADORES (CSV / EXCEL / TEXTO)     -->
+  <!-- ===================================================================== -->
+  <div id="modal-bulk-import" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/65 backdrop-blur-xs p-4 overflow-y-auto no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-3xl w-full overflow-hidden my-auto">
+      <div class="bg-[#0F172A] px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <div class="p-2 rounded-lg bg-blue-500/20 text-blue-300">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base font-bold">Importar Múltiples Trabajadores (CSV / Pegado desde Excel)</h3>
+            <p class="text-xs text-slate-300">Previsualización, validación de formato y cálculo automático L.G.T. antes de incorporar</p>
+          </div>
+        </div>
+        <button onclick="closeBulkImportModal()" class="text-slate-400 hover:text-white p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+          <div>
+            <span class="font-bold text-[#0F172A]">Columnas esperadas (separadas por coma, punto y coma o tabulación de Excel):</span>
+            <div class="font-mono-num text-[11px] text-[#1D4ED8] mt-0.5">
+              Nombre Completo | C.I. | Cargo | Sede | Fecha Ingreso (DD/MM/AAAA) | Total Ganado (Bs)
+            </div>
+          </div>
+          <label class="px-3 py-1.5 bg-white hover:bg-slate-100 text-[#0F172A] border border-slate-300 rounded-lg font-semibold cursor-pointer shrink-0 text-center">
+            Subir archivo .CSV
+            <input type="file" id="bulk-file-input" accept=".csv,.txt" onchange="handleBulkFileUpload(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-slate-700">Pegue aquí las filas copiadas desde Excel o edite el texto:</label>
+            <button type="button" onclick="fillBulkSample()" class="text-[11px] font-semibold text-[#1D4ED8] hover:underline cursor-pointer">
+              Cargar ejemplo de prueba
+            </button>
+          </div>
+          <textarea id="bulk-textarea" rows="5" oninput="parseBulkInput()"
+            placeholder="Ejemplo:&#10;Mamani Quispe Juan Carlos	7845120 CB	PROFESOR SECUNDARIA	Cochabamba	01/02/2021	6850.00&#10;Vaca Diez Sofia Elena	6298741 SC	AUXILIAR CONTABLE	Santa Cruz	15/03/2024	4500.00"
+            class="w-full p-3 text-xs font-mono-num bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white"></textarea>
+        </div>
+
+        <!-- Tabla de Previsualización y Validación -->
+        <div class="border border-slate-200 rounded-xl overflow-hidden">
+          <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between text-xs">
+            <span class="font-bold text-[#0F172A]">Previsualización y Validación Previa</span>
+            <span id="bulk-summary-badge" class="font-mono-num font-semibold text-slate-600">0 filas detectadas</span>
+          </div>
+          <div class="max-h-52 overflow-y-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-[10px] uppercase border-b border-slate-200">
+                  <th class="py-2 px-3">Estado</th>
+                  <th class="py-2 px-3">Nombre Completo</th>
+                  <th class="py-2 px-2">C.I.</th>
+                  <th class="py-2 px-2">Cargo</th>
+                  <th class="py-2 px-2">Sede</th>
+                  <th class="py-2 px-2">Ingreso</th>
+                  <th class="py-2 px-2 text-center">Der. LGT</th>
+                  <th class="py-2 px-3 text-right">Total Ganado</th>
+                </tr>
+              </thead>
+              <tbody id="bulk-preview-tbody" class="divide-y divide-slate-200">
+                <tr>
+                  <td colspan="8" class="py-6 text-center text-slate-400">Pegue filas o suba un archivo CSV para validar los registros.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeBulkImportModal()"
+            class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+            Cancelar
+          </button>
+          <button type="button" id="btn-confirm-bulk" onclick="confirmBulkImport()" disabled
+            class="px-5 py-2 bg-[#059669] disabled:bg-slate-300 disabled:cursor-not-allowed hover:bg-emerald-600 text-white text-xs sm:text-sm font-bold rounded-xl shadow-sm cursor-pointer">
+            Incorporar Registros Válidos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 4: CONFIRMACIÓN DE BAJA / ELIMINACIÓN DE TRABAJADOR             -->
+  <!-- ===================================================================== -->
+  <div id="modal-delete-emp" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/65 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3 text-[#DC2626]">
+        <div class="p-2.5 rounded-full bg-red-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-[#0F172A]">¿Dar de Baja / Eliminar Trabajador?</h3>
+      </div>
+      <p id="delete-emp-msg" class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Se retirará al colaborador de la matriz activa y quedará constancia en la Bitácora Auditable.
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Motivo de Baja / Retiro *</label>
+        <input type="text" id="delete-emp-reason" placeholder="Ej: Registro ingresado por error / Desvinculación laboral"
+          class="w-full px-3.5 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#DC2626]" />
+      </div>
+      <div class="pt-2 flex items-center justify-end gap-2.5">
+        <button type="button" onclick="closeDeleteEmpModal()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+          Cancelar
+        </button>
+        <button type="button" onclick="confirmDeleteEmployee()" class="px-4 py-2 bg-[#DC2626] hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">
+          Confirmar Baja
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 5: CONFIRMACIÓN DE RESTABLECIMIENTO                             -->
+  <!-- ===================================================================== -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-[#0F172A]/65 backdrop-blur-xs p-4 no-print">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 max-w-md w-full p-6 space-y-4">
+      <div class="flex items-center gap-3 text-[#DC2626]">
+        <div class="p-2.5 rounded-full bg-red-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+          </svg>
+        </div>
+        <h3 class="text-base font-bold text-[#0F172A]">¿Restablecer Valores Iniciales CONGRE?</h3>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Esta acción restaurará la base oficial de los <strong>52 colaboradores</strong> de <em>CONGRE 08-26.xlsx</em> al corte <strong>26/11/2026</strong> (<strong>1,190 días disponibles</strong> y <strong>Bs 314,511.50</strong> de pasivo vacacional) con saldos anteriores y días tomados en 0.
+      </p>
+      <div class="pt-2 flex items-center justify-end gap-2.5">
+        <button onclick="closeResetModal()" class="px-4 py-2 text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="confirmReset()" class="px-4 py-2 bg-[#DC2626] hover:bg-red-700 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm cursor-pointer">
+          Sí, Restablecer Base
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: DATASET DE 52 COLABORADORES Y MOTOR DE CÁLCULO            -->
+  <!-- ===================================================================== -->
+  <script>
+    const CUTOFF_DATE = new Date(2026, 10, 26); // 26/11/2026
+    const STORAGE_KEY = 'congre_vacaciones_52_v1';
+
+    // Dataset exacto de los 52 colaboradores de CONGRE 08-26.xlsx
+    const INITIAL_CONGRE_DATA = [
+      {"id": 1, "ci": "2333314 LP", "nombre": "Libera Tapia Julio Alberto", "cargo": "ASESOR EN EDUCACIÓN", "depto": "Cochabamba", "hrs": 8, "ingreso": "11/02/2009", "basico": 9752.59, "total_ganado": 15790.99, "salario_mensual_ref": 15790.99, "antiguedad_anios": 17, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "11/02/2027", "dias_para_aniversario": 77, "salario_diario_bs": 526.37},
+      {"id": 2, "ci": "3244398 SC", "nombre": "Contreras Coronel Victor", "cargo": "AGROPECUARIA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/08/2016", "basico": 3300.0, "total_ganado": 5082.0, "salario_mensual_ref": 5082.0, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/08/2027", "dias_para_aniversario": 248, "salario_diario_bs": 169.4},
+      {"id": 3, "ci": "4693596 SC", "nombre": "Prado Sanchez Roly", "cargo": "TECNICO AGROPECUARIA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2010", "basico": 3300.0, "total_ganado": 6666.0, "salario_mensual_ref": 6666.0, "antiguedad_anios": 16, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 222.2},
+      {"id": 4, "ci": "3732066 CB", "nombre": "Crespo Sotelo Virginia", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2010", "basico": 4232.5, "total_ganado": 7598.5, "salario_mensual_ref": 7598.5, "antiguedad_anios": 16, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 253.28},
+      {"id": 5, "ci": "4400173 CB", "nombre": "Mancilla Silva Jimena Elia", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2010", "basico": 7367.09, "total_ganado": 10733.09, "salario_mensual_ref": 10733.09, "antiguedad_anios": 16, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 357.77},
+      {"id": 6, "ci": "4693329 SC", "nombre": "Tejerina Alvarez Bertha Maria", "cargo": "ADMINISTRADORA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/05/2010", "basico": 9313.02, "total_ganado": 12679.02, "salario_mensual_ref": 12679.02, "antiguedad_anios": 16, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/05/2027", "dias_para_aniversario": 156, "salario_diario_bs": 422.63},
+      {"id": 7, "ci": "5340907 SC", "nombre": "Franco Villarroel Modesto", "cargo": "GUARDIA VILLA MARISTA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/03/2011", "basico": 3300.0, "total_ganado": 6666.0, "salario_mensual_ref": 6666.0, "antiguedad_anios": 15, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 222.2},
+      {"id": 8, "ci": "7861726 CB", "nombre": "Rocabado Duran Maribel Virginia", "cargo": "RESPONSABLE INTERNADO", "depto": "Cochabamba", "hrs": 8, "ingreso": "02/01/2012", "basico": 7101.65, "total_ganado": 9675.65, "salario_mensual_ref": 9675.65, "antiguedad_anios": 14, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "02/01/2027", "dias_para_aniversario": 37, "salario_diario_bs": 322.52},
+      {"id": 9, "ci": "3244085 SC", "nombre": "Salguero Sandoval Alberto", "cargo": "DIRECTOR INST AGROPECUARIA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2012", "basico": 7128.61, "total_ganado": 9702.61, "salario_mensual_ref": 9702.61, "antiguedad_anios": 14, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 323.42},
+      {"id": 10, "ci": "5849779 SC", "nombre": "Saavedra Guzman Francy Yaneth", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/04/2012", "basico": 5892.26, "total_ganado": 8466.26, "salario_mensual_ref": 8466.26, "antiguedad_anios": 14, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/04/2027", "dias_para_aniversario": 126, "salario_diario_bs": 282.21},
+      {"id": 11, "ci": "3786207 CB", "nombre": "Perez Alcocer Francisca", "cargo": "COCINERA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 3300.0, "total_ganado": 5874.0, "salario_mensual_ref": 5874.0, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 195.8},
+      {"id": 12, "ci": "4414019 CB", "nombre": "Franco Ruiz Fernanda", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 4232.5, "total_ganado": 6806.5, "salario_mensual_ref": 6806.5, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 226.88},
+      {"id": 13, "ci": "8633690 PT", "nombre": "Vargas Peca Martha", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 7367.09, "total_ganado": 9941.09, "salario_mensual_ref": 9941.09, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 331.37},
+      {"id": 14, "ci": "6485094 CB", "nombre": "Merida Escobar Clara Faviola", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 4232.5, "total_ganado": 6806.5, "salario_mensual_ref": 6806.5, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 226.88},
+      {"id": 15, "ci": "3094597 OR", "nombre": "Nuñez Bravo Reynaldo Pedro", "cargo": "PROFESOR", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 7938.17, "total_ganado": 10512.17, "salario_mensual_ref": 10512.17, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 350.41},
+      {"id": 16, "ci": "4387084 CB", "nombre": "Grigoriu Siles Yago Eduardo", "cargo": "ADMINISTRADOR COLEGIO INST EL PILAR", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 8700.0, "total_ganado": 11274.0, "salario_mensual_ref": 11274.0, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 375.8},
+      {"id": 17, "ci": "5220048 CB", "nombre": "Saavedra Guevara Jose Luis", "cargo": "RESP. PASTORAL", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2013", "basico": 3670.73, "total_ganado": 6244.73, "salario_mensual_ref": 6244.73, "antiguedad_anios": 13, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 208.16},
+      {"id": 18, "ci": "3161773 CE", "nombre": "Alonso Ortega Saturnino", "cargo": "FORMACIÓN", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2015", "basico": 7515.0, "total_ganado": 10089.0, "salario_mensual_ref": 10089.0, "antiguedad_anios": 11, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 336.3},
+      {"id": 19, "ci": "6207934 SC", "nombre": "Merida Pinto Erlinda", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2016", "basico": 7367.09, "total_ganado": 9149.09, "salario_mensual_ref": 9149.09, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 304.97},
+      {"id": 20, "ci": "4055542 OR", "nombre": "Rodriguez Campos Magali", "cargo": "PASTORAL VOCACIONAL", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2016", "basico": 9336.69, "total_ganado": 11118.69, "salario_mensual_ref": 11118.69, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 370.62},
+      {"id": 21, "ci": "1977927 SC", "nombre": "Rocabado Quiroz Pepe Jaime", "cargo": "ASESOR EN EDUCACIÓN", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/03/2016", "basico": 9752.59, "total_ganado": 13923.99, "salario_mensual_ref": 13923.99, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 464.13},
+      {"id": 22, "ci": "4654838 SC", "nombre": "Fuentes Ribera Kathia Andrea", "cargo": "PROFESOR AGROPECUARIA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/04/2016", "basico": 3598.74, "total_ganado": 5380.74, "salario_mensual_ref": 5380.74, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/04/2027", "dias_para_aniversario": 126, "salario_diario_bs": 179.36},
+      {"id": 23, "ci": "9646756 SC", "nombre": "Alba Zurita Deisy", "cargo": "COCINERA COMEDOR", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/07/2016", "basico": 3300.0, "total_ganado": 5082.0, "salario_mensual_ref": 5082.0, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/07/2027", "dias_para_aniversario": 217, "salario_diario_bs": 169.4},
+      {"id": 24, "ci": "6225802 SC", "nombre": "Rios Vargas Leny Susana", "cargo": "COCINERA COMEDOR", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/07/2016", "basico": 3300.0, "total_ganado": 5082.0, "salario_mensual_ref": 5082.0, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/07/2027", "dias_para_aniversario": 217, "salario_diario_bs": 169.4},
+      {"id": 25, "ci": "6336400 SC", "nombre": "Miño Perez Laura Alejandra", "cargo": "EQUIPO DE ESPIRITUALIDAD", "depto": "Santa Cruz", "hrs": 4, "ingreso": "01/07/2016", "basico": 4000.0, "total_ganado": 5782.0, "salario_mensual_ref": 5782.0, "antiguedad_anios": 10, "tramo_ley": "10+ años", "dias_derecho_anual": 30, "proximo_aniversario": "01/07/2027", "dias_para_aniversario": 217, "salario_diario_bs": 192.73},
+      {"id": 26, "ci": "5831243 SC", "nombre": "Choque Rodriguez Eloisa", "cargo": "ADMINISTRADOR COLEGIO", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2017", "basico": 7721.76, "total_ganado": 9503.76, "salario_mensual_ref": 9503.76, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 316.79},
+      {"id": 27, "ci": "4623155 SC", "nombre": "Claure Toledo Jenny Magali", "cargo": "PASTORAL", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2017", "basico": 4384.03, "total_ganado": 6166.03, "salario_mensual_ref": 6166.03, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 205.53},
+      {"id": 28, "ci": "3021446 CB", "nombre": "Sotomayor Aramayo Maritza Rita", "cargo": "COORDINADOR", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2017", "basico": 3367.38, "total_ganado": 5149.38, "salario_mensual_ref": 5149.38, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 171.65},
+      {"id": 29, "ci": "6253048 SC", "nombre": "Chavez Viruez Oscar", "cargo": "FORMACIÓN", "depto": "Santa Cruz", "hrs": 4, "ingreso": "01/02/2017", "basico": 6023.66, "total_ganado": 7805.66, "salario_mensual_ref": 7805.66, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 260.19},
+      {"id": 30, "ci": "8003837 CB", "nombre": "Morales Arce Noelia Katerin", "cargo": "PASTORAL", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2017", "basico": 8189.83, "total_ganado": 9971.83, "salario_mensual_ref": 9971.83, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 332.39},
+      {"id": 31, "ci": "3108017 OR", "nombre": "Vargas Colque Dorian Omar", "cargo": "PROFESOR COMPUTACIÓN", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/04/2017", "basico": 4639.38, "total_ganado": 6421.38, "salario_mensual_ref": 6421.38, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/04/2027", "dias_para_aniversario": 126, "salario_diario_bs": 214.05},
+      {"id": 32, "ci": "3189341 SC", "nombre": "Becerra Guevara Reinaldo", "cargo": "PROFESOR", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/05/2017", "basico": 8000.0, "total_ganado": 9782.0, "salario_mensual_ref": 9782.0, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/05/2027", "dias_para_aniversario": 156, "salario_diario_bs": 326.07},
+      {"id": 33, "ci": "3788211 CB", "nombre": "Vidal Gutierrez Noly Lourdes", "cargo": "PORTERA COLEGIO", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/06/2017", "basico": 3300.0, "total_ganado": 5082.0, "salario_mensual_ref": 5082.0, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/06/2027", "dias_para_aniversario": 187, "salario_diario_bs": 169.4},
+      {"id": 34, "ci": "7930930 CB", "nombre": "Luna Espinoza Angelica", "cargo": "GUARDIA DE SEGURIDAD", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/08/2017", "basico": 3300.0, "total_ganado": 5082.0, "salario_mensual_ref": 5082.0, "antiguedad_anios": 9, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/08/2027", "dias_para_aniversario": 248, "salario_diario_bs": 169.4},
+      {"id": 35, "ci": "5294897 CB", "nombre": "Iporre España Juan Pablo", "cargo": "PASTORAL", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2018", "basico": 4385.22, "total_ganado": 6167.22, "salario_mensual_ref": 6167.22, "antiguedad_anios": 8, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 205.57},
+      {"id": 36, "ci": "5228351 CB", "nombre": "Guzman Zambrana Ximena", "cargo": "ORIENTADOR Y RESPONSABLE DE TUTORÍA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2018", "basico": 7505.98, "total_ganado": 9287.98, "salario_mensual_ref": 9287.98, "antiguedad_anios": 8, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 309.6},
+      {"id": 37, "ci": "6321751 SC", "nombre": "Lopez Poiqui Ismael Gadiel", "cargo": "PROFESOR", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2019", "basico": 8500.0, "total_ganado": 9589.0, "salario_mensual_ref": 9589.0, "antiguedad_anios": 7, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 319.63},
+      {"id": 38, "ci": "5196045 CB", "nombre": "Rocha Muñoz Diego Fernando", "cargo": "PROFESOR", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/09/2019", "basico": 9208.75, "total_ganado": 12297.75, "salario_mensual_ref": 12297.75, "antiguedad_anios": 7, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/09/2027", "dias_para_aniversario": 279, "salario_diario_bs": 409.93},
+      {"id": 39, "ci": "7914080 CB", "nombre": "Rocabado Duran Jaime Mauricio", "cargo": "EQUIPO DE COMUNICACIÓN", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/01/2020", "basico": 6023.66, "total_ganado": 7112.66, "salario_mensual_ref": 7112.66, "antiguedad_anios": 6, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/01/2027", "dias_para_aniversario": 36, "salario_diario_bs": 237.09},
+      {"id": 40, "ci": "8674453 CB", "nombre": "Condori Garcia Fabiola", "cargo": "EQUIPO DE ESPIRITUALIDAD", "depto": "Cochabamba", "hrs": 4, "ingreso": "01/03/2020", "basico": 3800.0, "total_ganado": 4889.0, "salario_mensual_ref": 4889.0, "antiguedad_anios": 6, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 162.97},
+      {"id": 41, "ci": "6544120 CB", "nombre": "Claros Neisa", "cargo": "COCINERA", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/01/2021", "basico": 3300.0, "total_ganado": 4389.0, "salario_mensual_ref": 4389.0, "antiguedad_anios": 5, "tramo_ley": "5 a 9 años", "dias_derecho_anual": 20, "proximo_aniversario": "01/01/2027", "dias_para_aniversario": 36, "salario_diario_bs": 146.3},
+      {"id": 42, "ci": "8217266 SC", "nombre": "Franco Zeballos Andrea", "cargo": "ADM INST TEC Y DELEG PAST TICTI NORTE", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2023", "basico": 6126.7, "total_ganado": 6621.7, "salario_mensual_ref": 6621.7, "antiguedad_anios": 3, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 220.72},
+      {"id": 43, "ci": "6308429 SC", "nombre": "Vare Suarez Oscar Marcelo", "cargo": "ADM COL CHAMPAGNAT SC", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2023", "basico": 4121.6, "total_ganado": 6200.6, "salario_mensual_ref": 6200.6, "antiguedad_anios": 3, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 206.69},
+      {"id": 44, "ci": "7759498", "nombre": "Espinoza Ribera Luis Fernando", "cargo": "ORIENTADOR SAN JOSE", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/02/2023", "basico": 5569.73, "total_ganado": 6064.73, "salario_mensual_ref": 6064.73, "antiguedad_anios": 3, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 202.16},
+      {"id": 45, "ci": "9308841", "nombre": "Arandia Almanza Rosmery", "cargo": "COORDINADORA INTERNADO COMARAPA", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/04/2023", "basico": 3300.0, "total_ganado": 3795.0, "salario_mensual_ref": 3795.0, "antiguedad_anios": 3, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/04/2027", "dias_para_aniversario": 126, "salario_diario_bs": 126.5},
+      {"id": 46, "ci": "6302378", "nombre": "Roca Morales Kayra Mireya", "cargo": "ORIENTADORA ROBORE", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/03/2024", "basico": 4455.78, "total_ganado": 4950.78, "salario_mensual_ref": 4950.78, "antiguedad_anios": 2, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 165.03},
+      {"id": 47, "ci": "8948688 SC", "nombre": "Frias Ortiz Leandro", "cargo": "EQUIPO VOCACIONAL", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/03/2024", "basico": 3300.0, "total_ganado": 3795.0, "salario_mensual_ref": 3795.0, "antiguedad_anios": 2, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/03/2027", "dias_para_aniversario": 95, "salario_diario_bs": 126.5},
+      {"id": 48, "ci": "8879847", "nombre": "Fernandez Mendez Pedro Vicente", "cargo": "OPERARIO TALLER ITP", "depto": "Cochabamba", "hrs": 8, "ingreso": "01/02/2025", "basico": 3300.0, "total_ganado": 3300.0, "salario_mensual_ref": 3300.0, "antiguedad_anios": 1, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/02/2027", "dias_para_aniversario": 67, "salario_diario_bs": 110.0},
+      {"id": 49, "ci": "848596", "nombre": "Lopez Rojo Jose Antonio", "cargo": "REPRESENTANTE LEGAL", "depto": "Santa Cruz", "hrs": 8, "ingreso": "01/04/2025", "basico": 3780.0, "total_ganado": 3780.0, "salario_mensual_ref": 3780.0, "antiguedad_anios": 1, "tramo_ley": "1 a 4 años", "dias_derecho_anual": 15, "proximo_aniversario": "01/04/2027", "dias_para_aniversario": 126, "salario_diario_bs": 126.0},
+      {"id": 50, "ci": "7491020", "nombre": "Ledezma Cerezo Noelia", "cargo": "RESP DE TALENTO HUMANO", "depto": "Santa Cruz", "hrs": 8, "ingreso": "24/08/2026", "basico": 1600.0, "total_ganado": 1600.0, "salario_mensual_ref": 6000.0, "antiguedad_anios": 0, "tramo_ley": "< 1 año (Sin derecho)", "dias_derecho_anual": 0, "proximo_aniversario": "24/08/2027", "dias_para_aniversario": 271, "salario_diario_bs": 200.0},
+      {"id": 51, "ci": "5875743", "nombre": "Oropeza Balderas Diego Regis", "cargo": "RESP DE SISTEMAS", "depto": "Santa Cruz", "hrs": 8, "ingreso": "24/08/2026", "basico": 1600.0, "total_ganado": 1600.0, "salario_mensual_ref": 6000.0, "antiguedad_anios": 0, "tramo_ley": "< 1 año (Sin derecho)", "dias_derecho_anual": 0, "proximo_aniversario": "24/08/2027", "dias_para_aniversario": 271, "salario_diario_bs": 200.0},
+      {"id": 52, "ci": "11335646", "nombre": "Pardo Magalid", "cargo": "RESP DE CONTABILIDAD Y FINANZAS", "depto": "Santa Cruz", "hrs": 8, "ingreso": "24/08/2026", "basico": 1600.0, "total_ganado": 1600.0, "salario_mensual_ref": 6000.0, "antiguedad_anios": 0, "tramo_ley": "< 1 año (Sin derecho)", "dias_derecho_aniversario": 0, "proximo_aniversario": "24/08/2027", "dias_para_aniversario": 271, "salario_diario_bs": 200.0}
+    ];
+
+    const INITIAL_LOGS = [
+      {
+        id: 1,
+        timestamp: '26/11/2026 08:30',
+        empName: 'BASE OFICIAL CONGRE (52 COLABORADORES)',
+        sede: 'CBBA / SCZ',
+        type: 'CARGA INICIAL AUDITADA',
+        detail: 'Corte 26/11/2026 • Planilla CONGRE 08-26.xlsx',
+        days: 1190,
+        resultingBalance: 1190,
+        note: '49 colaboradores con derecho activo (1,190 días hábiles; Bs 314,511.50) y 3 ingresos recientes en carencia legal (< 1 año).'
+      }
+    ];
+
+    let appState = {
+      employees: [],
+      logs: []
+    };
+
+    let chartBrackets = null;
+    let chartSedes = null;
+    let chartTop10 = null;
+    let parsedBulkRows = [];
+    let pendingDeleteEmpId = null;
+
+    // -----------------------------------------------------------------------
+    // UTILIDADES DE FECHA, MONEDA Y CÁLCULO LABORAL BOLIVIANO
+    // -----------------------------------------------------------------------
+    function parseDMY(dmyStr) {
+      const [d, m, y] = dmyStr.split('/').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function isoToDMY(isoStr) {
+      const [y, m, d] = isoStr.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    function dmyToISO(dmyStr) {
+      const [d, m, y] = dmyStr.split('/');
+      return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+    }
+
+    function formatBs(num) {
+      return 'Bs ' + Number(num || 0).toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    }
+
+    /**
+     * Evalúa cada colaborador recalculando dinámicamente:
+     * - Saldo disponible = dias_derecho_anual + saldoAnterior - diasTomados
+     * - Valor día = salario_mensual_ref / 30 (exacto o precalculado)
+     * - Pasivo pendiente = Valor Día * Saldo Disponible
+     * - Cambio de escala legal en próximo aniversario (ej. 9->10 años sube de 20 a 30d; 0->1 año sube de 0 a 15d)
+     */
+    function evaluateEmployee(emp) {
+      const hire = parseDMY(emp.ingreso);
+
+      // Años cumplidos exactos al 26/11/2026
+      let years = CUTOFF_DATE.getFullYear() - hire.getFullYear();
+      const mDiff = CUTOFF_DATE.getMonth() - hire.getMonth();
+      if (mDiff < 0 || (mDiff === 0 && CUTOFF_DATE.getDate() < hire.getDate())) {
+        years--;
+      }
+      years = Math.max(0, years);
+
+      // Escala Legal Boliviana L.G.T. Art. 44 / D.S. 17288
+      let annualEntitlement = 0;
+      let tramoLey = '< 1 año (Sin derecho)';
+      if (years >= 10) {
+        annualEntitlement = 30;
+        tramoLey = '10+ años';
+      } else if (years >= 5) {
+        annualEntitlement = 20;
+        tramoLey = '5 a 9 años';
+      } else if (years >= 1) {
+        annualEntitlement = 15;
+        tramoLey = '1 a 4 años';
+      }
+
+      // Derecho tras cumplir su próximo aniversario (years + 1)
+      const nextYears = years + 1;
+      let nextEntitlement = 0;
+      if (nextYears >= 10) nextEntitlement = 30;
+      else if (nextYears >= 5) nextEntitlement = 20;
+      else if (nextYears >= 1) nextEntitlement = 15;
+
+      const scaleUpgrade = nextEntitlement > annualEntitlement
+        ? { from: annualEntitlement, to: nextEntitlement, nextYears }
+        : null;
+
+      // Próximo aniversario posterior al 26/11/2026
+      let nextAnnivYear = CUTOFF_DATE.getFullYear();
+      let nextAnniv = new Date(nextAnnivYear, hire.getMonth(), hire.getDate());
+      if (nextAnniv <= CUTOFF_DATE) {
+        nextAnnivYear++;
+        nextAnniv = new Date(nextAnnivYear, hire.getMonth(), hire.getDate());
+      }
+      const daysUntilAnniv = Math.round((nextAnniv - CUTOFF_DATE) / (1000 * 60 * 60 * 24));
+      const nextAnnivStr = `${String(nextAnniv.getDate()).padStart(2, '0')}/${String(nextAnniv.getMonth() + 1).padStart(2, '0')}/${nextAnniv.getFullYear()}`;
+
+      // Saldos y valuación financiera
+      const saldoAnterior = Number(emp.saldoAnterior) || 0;
+      const diasTomados = Number(emp.diasTomados) || 0;
+      const saldoDisponible = Math.max(0, Number((annualEntitlement + saldoAnterior - diasTomados).toFixed(2)));
+
+      const salarioRef = Number(emp.salario_mensual_ref) || Number(emp.total_ganado) || 0;
+      // Usamos salario_diario_bs oficial del dataset si existe, o salarioRef / 30
+      const valorDia = emp.salario_diario_bs !== undefined
+        ? Number(emp.salario_diario_bs)
+        : Number((salarioRef / 30).toFixed(2));
+
+      const pasivoPendiente = Number((saldoDisponible * valorDia).toFixed(2));
+      const pasivoEjecutado = Number((diasTomados * valorDia).toFixed(2));
+
+      // Clasificación de estado
+      let estadoCode = 'ALDIA';
+      if (years < 1 && saldoDisponible === 0) {
+        estadoCode = 'CARENCIA';
+      } else if (saldoDisponible >= 20) {
+        estadoCode = 'CRITICO';
+      } else if (saldoDisponible >= 10) {
+        estadoCode = 'MODERADO';
+      }
+
+      return {
+        ...emp,
+        antiguedad_anios: years,
+        tramo_ley: tramoLey,
+        dias_derecho_anual: annualEntitlement,
+        saldoAnterior,
+        diasTomados,
+        saldoDisponible,
+        salario_mensual_ref: salarioRef,
+        valorDia,
+        pasivoPendiente,
+        pasivoEjecutado,
+        proximo_aniversario: nextAnnivStr,
+        dias_para_aniversario: daysUntilAnniv,
+        scaleUpgrade,
+        estadoCode
+      };
+    }
+
+    // -----------------------------------------------------------------------
+    // PERSISTENCIA EN LOCALSTORAGE
+    // -----------------------------------------------------------------------
+    function buildInitialEmployees() {
+      return INITIAL_CONGRE_DATA.map(item => ({
+        ...item,
+        saldoAnterior: 0,
+        diasTomados: 0
+      }));
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed.employees) && parsed.employees.length > 0) {
+            appState.employees = parsed.employees;
+            appState.logs = Array.isArray(parsed.logs) ? parsed.logs : INITIAL_LOGS;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Error cargando localStorage:', e);
+      }
+      appState.employees = buildInitialEmployees();
+      appState.logs = JSON.parse(JSON.stringify(INITIAL_LOGS));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        const syncEl = document.getElementById('sync-text');
+        if (syncEl) {
+          syncEl.textContent = 'Guardado ✓';
+          setTimeout(() => { syncEl.textContent = 'Sincronizado'; }, 1600);
+        }
+      } catch (e) {
+        console.error('Error guardando localStorage:', e);
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // NAVEGACIÓN ENTRE PESTAÑAS
+    // -----------------------------------------------------------------------
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById(`view-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-[#0F172A]', 'shadow-sm');
+        btn.classList.add('text-slate-300', 'hover:text-white', 'hover:bg-[#1E293B]');
+      });
+
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.classList.remove('text-slate-300', 'hover:text-white', 'hover:bg-[#1E293B]');
+      activeBtn.classList.add('bg-white', 'text-[#0F172A]', 'shadow-sm');
+
+      if (tabName === 'dashboard') renderDashboard();
+      if (tabName === 'matriz') renderMatrixTable();
+      if (tabName === 'bitacora') renderLogsTable();
+    }
+
+    function refreshAllViews() {
+      const evaluated = appState.employees.map(evaluateEmployee);
+      document.getElementById('badge-emp-count').textContent = evaluated.length;
+      document.getElementById('badge-log-count').textContent = appState.logs.length;
+      renderDashboard(evaluated);
+      renderMatrixTable(evaluated);
+      renderLogsTable();
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDERIZADO DE DASHBOARD GERENCIAL
+    // -----------------------------------------------------------------------
+    function renderDashboard(preEvaluated = null) {
+      const data = preEvaluated || appState.employees.map(evaluateEmployee);
+
+      const totalEmp = data.length;
+      const cbbaList = data.filter(e => e.depto === 'Cochabamba');
+      const sczList = data.filter(e => e.depto === 'Santa Cruz');
+
+      const withRightCount = data.filter(e => e.dias_derecho_anual > 0).length;
+      const carenciaCount = totalEmp - withRightCount;
+
+      const totalAvailable = data.reduce((s, e) => s + e.saldoDisponible, 0);
+      const totalTaken = data.reduce((s, e) => s + e.diasTomados, 0);
+      const totalGross = data.reduce((s, e) => s + e.dias_derecho_anual + e.saldoAnterior, 0);
+
+      const totalLiab = data.reduce((s, e) => s + e.pasivoPendiente, 0);
+      const cbbaLiab = cbbaList.reduce((s, e) => s + e.pasivoPendiente, 0);
+      const sczLiab = sczList.reduce((s, e) => s + e.pasivoPendiente, 0);
+
+      const execRate = totalGross > 0 ? (totalTaken / totalGross) * 100 : 0;
+      const avgDaysActive = withRightCount > 0 ? (totalAvailable / withRightCount).toFixed(1) : '0.0';
+
+      // KPI 1
+      document.getElementById('kpi-total-emp').textContent = totalEmp;
+      document.getElementById('kpi-sedes-split').textContent = `${cbbaList.length} CBBA / ${sczList.length} SCZ`;
+      document.getElementById('kpi-rights-split').textContent = `${withRightCount} activos / ${carenciaCount} carencia`;
+
+      // KPI 2
+      document.getElementById('kpi-available-days').textContent = totalAvailable.toLocaleString('en-US');
+      document.getElementById('kpi-gross-days').textContent = `${totalGross.toLocaleString('en-US')} días`;
+      document.getElementById('kpi-avg-days').textContent = `${avgDaysActive} días`;
+
+      // KPI 3
+      document.getElementById('kpi-taken-days').textContent = totalTaken.toLocaleString('en-US');
+      document.getElementById('kpi-exec-rate').textContent = `${execRate.toFixed(1)}%`;
+      document.getElementById('kpi-exec-bar').style.width = `${Math.min(100, execRate)}%`;
+
+      // KPI 4
+      document.getElementById('kpi-liability-total').textContent = formatBs(totalLiab);
+      document.getElementById('kpi-liab-cbba').textContent = formatBs(cbbaLiab);
+      document.getElementById('kpi-liab-scz').textContent = formatBs(sczLiab);
+
+      renderDashboardCharts(data, cbbaList, sczList);
+      renderExecutiveAlerts(data);
+    }
+
+    function renderDashboardCharts(data, cbbaList, sczList) {
+      // 1. Gráfico de Tramos de Antigüedad L.G.T.
+      const brackets = [
+        { key: '10+ años', label: '10+ años (30d)', color: '#0F172A' },
+        { key: '5 a 9 años', label: '5 a 9 años (20d)', color: '#1D4ED8' },
+        { key: '1 a 4 años', label: '1 a 4 años (15d)', color: '#059669' },
+        { key: '< 1 año (Sin derecho)', label: '< 1 año (0d)', color: '#94A3B8' }
+      ];
+
+      const bracketStats = brackets.map(b => {
+        const group = data.filter(e => e.tramo_ley === b.key);
+        return {
+          ...b,
+          count: group.length,
+          days: group.reduce((s, e) => s + e.saldoDisponible, 0)
+        };
+      });
+
+      const ctxB = document.getElementById('chart-brackets').getContext('2d');
+      if (chartBrackets) chartBrackets.destroy();
+      chartBrackets = new Chart(ctxB, {
+        type: 'doughnut',
+        data: {
+          labels: bracketStats.map(b => b.label),
+          datasets: [{
+            data: bracketStats.map(b => b.count),
+            backgroundColor: bracketStats.map(b => b.color),
+            borderWidth: 2,
+            borderColor: '#FFFFFF',
+            hoverOffset: 5
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '64%',
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (ctx) => {
+                  const st = bracketStats[ctx.dataIndex];
+                  return ` ${st.count} pers. (${st.days.toLocaleString('en-US')} días disp.)`;
+                }
+              }
+            }
+          }
+        }
+      });
+
+      document.getElementById('brackets-legend').innerHTML = bracketStats.map(st => `
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${st.color}"></span>
+            <span class="font-medium text-slate-700">${st.label}</span>
+          </div>
+          <div class="font-mono-num">
+            <span class="font-bold text-[#0F172A]">${st.count} pers.</span>
+            <span class="text-slate-400 ml-1">(${st.days}d)</span>
+          </div>
+        </div>
+      `).join('');
+
+      // 2. Gráfico Comparativo por Sede (Cochabamba vs Santa Cruz)
+      const cbbaDays = cbbaList.reduce((s, e) => s + e.saldoDisponible, 0);
+      const sczDays = sczList.reduce((s, e) => s + e.saldoDisponible, 0);
+      const cbbaLiab = cbbaList.reduce((s, e) => s + e.pasivoPendiente, 0);
+      const sczLiab = sczList.reduce((s, e) => s + e.pasivoPendiente, 0);
+
+      const ctxS = document.getElementById('chart-sedes').getContext('2d');
+      if (chartSedes) chartSedes.destroy();
+      chartSedes = new Chart(ctxS, {
+        type: 'bar',
+        data: {
+          labels: ['Cochabamba', 'Santa Cruz'],
+          datasets: [
+            {
+              label: 'Días Disponibles',
+              data: [cbbaDays, sczDays],
+              backgroundColor: '#0F172A',
+              borderRadius: 6,
+              yAxisID: 'yDays',
+              barPercentage: 0.45
+            },
+            {
+              label: 'Pasivo (Miles Bs)',
+              data: [Number((cbbaLiab / 1000).toFixed(2)), Number((sczLiab / 1000).toFixed(2))],
+              backgroundColor: '#1D4ED8',
+              borderRadius: 6,
+              yAxisID: 'yBs',
+              barPercentage: 0.45
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { boxWidth: 10, font: { family: 'Inter', size: 11 } }
+            },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                label: (ctx) => ctx.datasetIndex === 0
+                  ? ` Días Disponibles: ${ctx.parsed.y} días`
+                  : ` Pasivo: Bs ${(ctx.parsed.y * 1000).toLocaleString('en-US', { minimumFractionDigits: 2 })}`
+              }
+            }
+          },
+          scales: {
+            yDays: {
+              type: 'linear',
+              position: 'left',
+              grid: { color: '#F1F5F9' },
+              ticks: { font: { size: 10 }, color: '#475569' }
+            },
+            yBs: {
+              type: 'linear',
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { font: { size: 10 }, color: '#1D4ED8', callback: (v) => `${v}k` }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { font: { weight: '700', size: 11 }, color: '#0F172A' }
+            }
+          }
+        }
+      });
+
+      document.getElementById('sedes-summary-cards').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-slate-50 border border-slate-200">
+          <div class="text-[10px] font-bold uppercase text-slate-500">Cochabamba (${cbbaList.length})</div>
+          <div class="font-bold text-[#0F172A] font-mono-num mt-0.5">${cbbaDays} días</div>
+          <div class="text-[11px] font-semibold text-slate-600 font-mono-num">${formatBs(cbbaLiab)}</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-blue-50/70 border border-blue-200">
+          <div class="text-[10px] font-bold uppercase text-[#1D4ED8]">Santa Cruz (${sczList.length})</div>
+          <div class="font-bold text-[#0F172A] font-mono-num mt-0.5">${sczDays} días</div>
+          <div class="text-[11px] font-semibold text-[#1D4ED8] font-mono-num">${formatBs(sczLiab)}</div>
+        </div>
+      `;
+
+      // 3. Top 10 Colaboradores con Mayor Pasivo Vacacional (Bs)
+      const top10 = [...data]
+        .sort((a, b) => b.pasivoPendiente - a.pasivoPendiente)
+        .slice(0, 10);
+
+      const ctxT = document.getElementById('chart-top10').getContext('2d');
+      if (chartTop10) chartTop10.destroy();
+      chartTop10 = new Chart(ctxT, {
+        type: 'bar',
+        data: {
+          labels: top10.map(e => {
+            const p = e.nombre.split(' ');
+            return p.length >= 3 ? `${p[0]} ${p[2]}` : e.nombre;
+          }),
+          datasets: [{
+            label: 'Pasivo Pendiente (Bs)',
+            data: top10.map(e => e.pasivoPendiente),
+            backgroundColor: top10.map(e => e.depto === 'Cochabamba' ? '#0F172A' : '#1D4ED8'),
+            borderRadius: 4,
+            barPercentage: 0.72
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0F172A',
+              padding: 10,
+              cornerRadius: 8,
+              callbacks: {
+                title: (items) => {
+                  const emp = top10[items[0].dataIndex];
+                  return `${emp.nombre} (${emp.depto})`;
+                },
+                label: (ctx) => {
+                  const emp = top10[ctx.dataIndex];
+                  return ` ${formatBs(emp.pasivoPendiente)} (${emp.saldoDisponible} días disp.)`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: '#F1F5F9' },
+              ticks: {
+                font: { size: 10 },
+                color: '#64748B',
+                callback: (v) => `Bs ${(v / 1000).toFixed(0)}k`
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { font: { size: 10, weight: '600' }, color: '#1E293B' }
+            }
+          }
+        }
+      });
+    }
+
+    function renderExecutiveAlerts(data) {
+      // 1. Aniversarios críticos Enero y 01/02/2027
+      const janAnniv = data.filter(e => e.proximo_aniversario.endsWith('/01/2027') && e.saldoDisponible >= 15);
+      const feb01Anniv = data.filter(e => e.proximo_aniversario === '01/02/2027' && e.saldoDisponible >= 15);
+
+      // 2. Cambio de escala legal en su próximo aniversario (20->30d o 15->20d o 0->15d)
+      const scaleUpgrades = data.filter(e => e.scaleUpgrade !== null);
+
+      // 3. Ingresos recientes (< 1 año de carencia)
+      const carenciaList = data.filter(e => e.antiguedad_anios < 1);
+
+      const container = document.getElementById('executive-alerts-grid');
+      container.innerHTML = `
+        <!-- Alerta 1: Acumulación Crítica Enero y Febrero 2027 -->
+        <div class="p-4 rounded-xl bg-red-50/80 border border-red-200 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#DC2626] text-white">Riesgo Acumulación (Art. 33)</span>
+              <span class="text-xs font-bold text-[#DC2626] font-mono-num">${janAnniv.length + feb01Anniv.length} casos</span>
+            </div>
+            <h3 class="text-sm font-bold text-[#0F172A]">Vencimientos Inminentes Ene–Feb 2027</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              • <strong>Enero 2027 (en 36–37 días):</strong> <strong>${janAnniv.length} colaboradores</strong> (Rocabado Maribel [02/01], Rocabado Mauricio [01/01] y Claros Neisa [01/01]) renuevan gestión.<br/>
+              • <strong>01 Febrero 2027 (en 67 días):</strong> <strong>${feb01Anniv.length} colaboradores</strong> cumplen aniversario con saldos pendientes completos. Requieren rol vacacional urgente para evitar doble gestión.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-red-200/70 text-[11px] font-semibold text-red-900">
+            Acción RR.HH.: Programar rol de vacaciones Dic 2026 – Ene 2027.
+          </div>
+        </div>
+
+        <!-- Alerta 2: Cambio de Escala Legal L.G.T. -->
+        <div class="p-4 rounded-xl bg-amber-50/80 border border-amber-200 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#D97706] text-white">Cambio de Escala L.G.T.</span>
+              <span class="text-xs font-bold text-[#D97706] font-mono-num">${scaleUpgrades.length} ascensos</span>
+            </div>
+            <h3 class="text-sm font-bold text-[#0F172A]">Incremento Automático de Días en 2027</h3>
+            <div class="text-xs text-slate-700 space-y-1 max-h-32 overflow-y-auto pr-1">
+              ${scaleUpgrades.map(e => `
+                <div class="flex items-center justify-between py-0.5 border-b border-amber-200/50 last:border-0">
+                  <span class="truncate font-medium">${e.nombre}</span>
+                  <span class="font-mono-num font-bold text-[#0F172A] shrink-0 ml-2">${e.scaleUpgrade.from}d → ${e.scaleUpgrade.to}d (${e.proximo_aniversario})</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="pt-2 border-t border-amber-200/70 text-[11px] font-semibold text-amber-950">
+            Impacto Presupuestario: 9 personas pasan de 20 a 30 días en 2027.
+          </div>
+        </div>
+
+        <!-- Alerta 3: Seguimiento de Ingresos Recientes (< 1 año) -->
+        <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-0.5 rounded text-[10px] font-extrabold uppercase bg-[#1D4ED8] text-white">Período de Carencia (&lt; 1 año)</span>
+              <span class="text-xs font-bold text-[#1D4ED8] font-mono-num">${carenciaList.length} ingresos</span>
+            </div>
+            <h3 class="text-sm font-bold text-[#0F172A]">Habilitación Primer Derecho: 24/08/2027</h3>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Los 3 ingresos del <strong>24/08/2026</strong> en Santa Cruz (en 271 días habilitan 15 días c/u):
+            </p>
+            <ul class="text-xs text-slate-800 space-y-1 font-medium">
+              ${carenciaList.map(e => `
+                <li class="flex justify-between">
+                  <span>• ${e.nombre}</span>
+                  <span class="text-slate-500 text-[11px]">${e.cargo}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+          <div class="pt-2 border-t border-blue-200/70 text-[11px] font-semibold text-blue-950">
+            Provisión Ref. proyectada al 24/08/2027: Bs 9,000.00 (45 días).
+          </div>
+        </div>
+      `;
+    }
+
+    // -----------------------------------------------------------------------
+    // RENDERIZADO DE MATRIZ DE 52 COLABORADORES
+    // -----------------------------------------------------------------------
+    function renderMatrixTable(preEvaluated = null) {
+      const data = preEvaluated || appState.employees.map(evaluateEmployee);
+
+      const q = (document.getElementById('filter-search')?.value || '').trim().toLowerCase();
+      const sedeFilter = document.getElementById('filter-sede')?.value || 'ALL';
+      const tramoFilter = document.getElementById('filter-tramo')?.value || 'ALL';
+      const estadoFilter = document.getElementById('filter-estado')?.value || 'ALL';
+
+      const filtered = data.filter(e => {
+        const matchText = !q ||
+          e.nombre.toLowerCase().includes(q) ||
+          e.ci.toLowerCase().includes(q) ||
+          e.cargo.toLowerCase().includes(q);
+        const matchSede = sedeFilter === 'ALL' ||
+          (sedeFilter === 'OTRA' ? (e.depto !== 'Cochabamba' && e.depto !== 'Santa Cruz') : e.depto === sedeFilter);
+        const matchTramo = tramoFilter === 'ALL' || e.tramo_ley === tramoFilter;
+        const matchEstado = estadoFilter === 'ALL' || e.estadoCode === estadoFilter;
+        return matchText && matchSede && matchTramo && matchEstado;
+      });
+
+      const tbody = document.getElementById('matrix-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="16" class="py-10 text-center text-slate-500 text-sm">
+              No se encontraron colaboradores que coincidan con los criterios de búsqueda.
+            </td>
+          </tr>
+        `;
+      } else {
+        tbody.innerHTML = filtered.map(emp => {
+          // Badge de estado según semáforo solicitado
+          let statusBadge = '';
+          if (emp.estadoCode === 'CARENCIA') {
+            statusBadge = `<span class="badge-print inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-300">Sin derecho</span>`;
+          } else if (emp.estadoCode === 'CRITICO') {
+            statusBadge = `<span class="badge-print inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-[#DC2626] border border-red-200">Crítico (≥20d)</span>`;
+          } else if (emp.estadoCode === 'MODERADO') {
+            statusBadge = `<span class="badge-print inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-[#D97706] border border-amber-200">Moderado</span>`;
+          } else {
+            statusBadge = `<span class="badge-print inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-[#059669] border border-emerald-200">Al día</span>`;
+          }
+
+          const sedePill = emp.depto === 'Cochabamba'
+            ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-[#0F172A]">CBBA</span>`
+            : emp.depto === 'Santa Cruz'
+              ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-[#1D4ED8]">SCZ</span>`
+              : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-[#059669]">${emp.depto}</span>`;
+
+          return `
+            <tr class="hover:bg-slate-50/95 transition-colors">
+              <td class="py-2.5 px-2.5 text-center font-mono-num font-bold text-slate-500">${emp.id}</td>
+              <td class="py-2.5 px-2.5 font-mono-num text-[11px] font-semibold text-slate-700 whitespace-nowrap">${emp.ci}</td>
+              <td class="py-2.5 px-3">
+                <div class="font-bold text-[#0F172A] leading-tight">${emp.nombre}</div>
+                <div class="text-[10px] text-slate-500 font-medium mt-0.5">${emp.cargo}</div>
+              </td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap">${sedePill}</td>
+              <td class="py-2.5 px-2 text-center font-mono-num text-slate-600">${emp.hrs}h</td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap font-mono-num">
+                <div class="font-semibold text-slate-800">${emp.ingreso}</div>
+                <div class="text-[10px] text-slate-500">${emp.antiguedad_anios} años</div>
+              </td>
+              <td class="py-2.5 px-2.5 whitespace-nowrap text-[11px] font-medium text-slate-700">${emp.tramo_ley}</td>
+              <td class="py-2.5 px-2 text-center font-mono-num font-bold text-[#0F172A]">${emp.dias_derecho_anual}</td>
+
+              <!-- Saldo Anterior Editable -->
+              <td class="py-2.5 px-2 text-center">
+                <input type="number" min="0" max="90" step="0.5" value="${emp.saldoAnterior}"
+                  onchange="updateCellField(${emp.id}, 'saldoAnterior', this.value)"
+                  aria-label="Saldo anterior de ${emp.nombre}"
+                  class="w-12 text-center py-1 px-1 text-xs font-mono-num font-bold text-slate-800 bg-slate-50 border border-slate-300 rounded focus:outline-none focus:ring-2 focus:ring-[#1D4ED8] focus:bg-white" />
+              </td>
+
+              <!-- Días Tomados con botones rápidos - / + -->
+              <td class="py-2.5 px-2 text-center">
+                <div class="inline-flex items-center bg-slate-100 rounded-md p-0.5 border border-slate-200">
+                  <button type="button" onclick="stepTakenDays(${emp.id}, -1)" title="Restar 1 día"
+                    class="no-print w-5 h-5 flex items-center justify-center rounded text-slate-600 hover:bg-white hover:text-[#0F172A] font-bold cursor-pointer">
+                    −
+                  </button>
+                  <input type="number" min="0" max="${emp.dias_derecho_anual + emp.saldoAnterior}" step="0.5" value="${emp.diasTomados}"
+                    onchange="updateCellField(${emp.id}, 'diasTomados', this.value)"
+                    aria-label="Días tomados de ${emp.nombre}"
+                    class="w-10 text-center bg-transparent text-xs font-mono-num font-extrabold text-[#059669] focus:outline-none" />
+                  <button type="button" onclick="stepTakenDays(${emp.id}, 1)" title="Sumar 1 día gozado"
+                    class="no-print w-5 h-5 flex items-center justify-center rounded text-slate-600 hover:bg-white hover:text-[#059669] font-bold cursor-pointer">
+                    +
+                  </button>
+                </div>
+              </td>
+
+              <!-- Saldo Disponible -->
+              <td class="py-2.5 px-2 text-center font-mono-num font-extrabold text-[#0F172A] whitespace-nowrap">
+                ${emp.saldoDisponible} d
+              </td>
+
+              <!-- Total Ganado Ref -->
+              <td class="py-2.5 px-2.5 text-right font-mono-num text-slate-700 whitespace-nowrap">
+                ${formatBs(emp.salario_mensual_ref)}
+              </td>
+
+              <!-- Valor Día -->
+              <!-- Botón Registrar Papeleta / Editar / Baja -->
+              <td class="py-2.5 px-2.5 text-center no-print">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" onclick="openLicenseModal(${emp.id})" title="Registrar papeleta de vacación"
+                    class="px-2 py-1 bg-blue-50 hover:bg-[#1D4ED8] text-[#1D4ED8] hover:text-white border border-blue-200 text-[11px] font-semibold rounded transition-colors cursor-pointer whitespace-nowrap">
+                    Vacación
+                  </button>
+                  <button type="button" onclick="openEditEmployeeModal(${emp.id})" title="Editar datos del trabajador"
+                    class="p-1 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 rounded transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="openDeleteEmpModal(${emp.id})" title="Dar de baja / eliminar trabajador"
+                    class="p-1 bg-red-50 hover:bg-[#DC2626] text-[#DC2626] hover:text-white border border-red-200 rounded transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Totales Consolidados
+      const sumDerecho = filtered.reduce((s, e) => s + e.dias_derecho_anual, 0);
+      const sumAnt = filtered.reduce((s, e) => s + e.saldoAnterior, 0);
+      const sumTomados = filtered.reduce((s, e) => s + e.diasTomados, 0);
+      const sumDisp = filtered.reduce((s, e) => s + e.saldoDisponible, 0);
+      const sumSalRef = filtered.reduce((s, e) => s + e.salario_mensual_ref, 0);
+      const sumPasivo = filtered.reduce((s, e) => s + e.pasivoPendiente, 0);
+
+      document.getElementById('matrix-tfoot').innerHTML = `
+        <tr>
+          <td colspan="7" class="py-3 px-3 uppercase tracking-wider text-[11px]">
+            Total Consolidado (${filtered.length} de ${data.length} colaboradores)
+          </td>
+          <td class="py-3 px-2 text-center font-mono-num">${sumDerecho}</td>
+          <td class="py-3 px-2 text-center font-mono-num">${sumAnt}</td>
+          <td class="py-3 px-2 text-center font-mono-num text-[#059669]">${sumTomados}</td>
+          <td class="py-3 px-2 text-center font-mono-num">${sumDisp} d</td>
+          <td class="py-3 px-2.5 text-right font-mono-num whitespace-nowrap">${formatBs(sumSalRef)}</td>
+          <td class="py-3 px-2.5"></td>
+          <td class="py-3 px-3 text-right font-mono-num text-sm font-extrabold text-[#0F172A] whitespace-nowrap">${formatBs(sumPasivo)}</td>
+          <td colspan="2"></td>
+        </tr>
+      `;
+    }
+
+    // Ajuste rápido (- / +) de días tomados
+    function stepTakenDays(empId, delta) {
+      const emp = appState.employees.find(e => e.id === empId);
+      if (!emp) return;
+
+      const ev = evaluateEmployee(emp);
+      const maxDays = ev.dias_derecho_anual + emp.saldoAnterior;
+      const nextVal = Math.max(0, Math.min(maxDays, Number((emp.diasTomados + delta).toFixed(2))));
+
+      if (nextVal === emp.diasTomados) {
+        showToast(delta > 0 ? 'El colaborador no dispone de saldo adicional.' : 'Los días tomados no pueden ser menores a 0.', 'amber');
+        return;
+      }
+
+      const diff = Number((nextVal - emp.diasTomados).toFixed(2));
+      emp.diasTomados = nextVal;
+      const after = evaluateEmployee(emp);
+
+      pushAuditLog({
+        empName: emp.nombre,
+        sede: emp.depto,
+        type: diff > 0 ? 'AJUSTE RÁPIDO (+GOCE)' : 'AJUSTE RÁPIDO (-DEVOLUCIÓN)',
+        detail: 'Actualización directa en matriz',
+        days: Math.abs(diff),
+        resultingBalance: after.saldoDisponible,
+        note: `Modificación rápida (${diff > 0 ? '+' : ''}${diff} día) desde tabla de control.`
+      });
+
+      saveState();
+      refreshAllViews();
+      showToast(`${emp.nombre.split(' ')[0]}: ${after.saldoDisponible} días disponibles.`, 'emerald');
+    }
+
+    // Edición directa en celda (saldoAnterior o diasTomados)
+    function updateCellField(empId, field, rawVal) {
+      const emp = appState.employees.find(e => e.id === empId);
+      if (!emp) return;
+
+      const ev = evaluateEmployee(emp);
+      let val = parseFloat(rawVal);
+      if (isNaN(val) || val < 0) val = 0;
+
+      if (field === 'diasTomados') {
+        const maxDays = ev.dias_derecho_anual + emp.saldoAnterior;
+        if (val > maxDays) {
+          val = maxDays;
+          showToast(`Se ajustó al máximo disponible (${maxDays} días).`, 'amber');
+        }
+      }
+
+      const prevVal = emp[field];
+      if (prevVal === val) {
+        renderMatrixTable();
+        return;
+      }
+
+      emp[field] = val;
+      const after = evaluateEmployee(emp);
+
+      pushAuditLog({
+        empName: emp.nombre,
+        sede: emp.depto,
+        type: field === 'saldoAnterior' ? 'SALDO GESTIÓN ANTERIOR' : 'ACTUALIZACIÓN DÍAS TOMADOS',
+        detail: 'Edición manual en matriz',
+        days: val,
+        resultingBalance: after.saldoDisponible,
+        note: `${field === 'saldoAnterior' ? 'Saldo Anterior' : 'Días Tomados'} actualizado de ${prevVal} a ${val} días.`
+      });
+
+      saveState();
+      refreshAllViews();
+      showToast(`Saldo actualizado: ${emp.nombre} (${after.saldoDisponible}d disp.)`, 'emerald');
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL 2: INCORPORAR / EDITAR COLABORADOR CON VISTA PREVIA EN VIVO
+    // -----------------------------------------------------------------------
+    function openNewEmployeeModal() {
+      document.getElementById('form-new-emp').reset();
+      document.getElementById('edit-emp-id').value = '';
+      document.getElementById('modal-emp-title').textContent = '+ Registrar Nuevo Trabajador';
+      document.getElementById('btn-save-emp-main').textContent = 'Registrar en Planilla';
+      document.getElementById('btn-save-and-add').classList.remove('hidden');
+      document.getElementById('new-saldo-ant').value = '0';
+      document.getElementById('new-dias-tomados').value = '0';
+      document.getElementById('new-emp-error').classList.add('hidden');
+      document.getElementById('new-emp-preview-body').innerHTML = `
+        <div class="col-span-full text-slate-300">
+          Complete la <strong>Fecha de Ingreso</strong> y el <strong>Total Ganado Ref.</strong> para visualizar antigüedad, escala legal, próximo aniversario y provisión financiera.
+        </div>
+      `;
+      const modal = document.getElementById('modal-new-emp');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openEditEmployeeModal(empId) {
+      const emp = appState.employees.find(x => x.id === empId);
+      if (!emp) return;
+
+      document.getElementById('edit-emp-id').value = String(emp.id);
+      document.getElementById('modal-emp-title').textContent = `Editar Ficha de Trabajador (N° ${emp.id})`;
+      document.getElementById('btn-save-emp-main').textContent = 'Guardar Cambios';
+      document.getElementById('btn-save-and-add').classList.add('hidden');
+      document.getElementById('new-emp-error').classList.add('hidden');
+
+      document.getElementById('new-nombre').value = emp.nombre;
+      document.getElementById('new-ci').value = emp.ci;
+      document.getElementById('new-depto').value = emp.depto;
+      document.getElementById('new-hrs').value = String(emp.hrs || 8);
+      document.getElementById('new-ingreso').value = dmyToISO(emp.ingreso);
+      document.getElementById('new-cargo').value = emp.cargo;
+      document.getElementById('new-basico').value = emp.basico;
+      document.getElementById('new-salario-ref').value = emp.salario_mensual_ref;
+      document.getElementById('new-saldo-ant').value = emp.saldoAnterior || 0;
+      document.getElementById('new-dias-tomados').value = emp.diasTomados || 0;
+
+      previewNewEmpCalc();
+
+      const modal = document.getElementById('modal-new-emp');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewEmployeeModal() {
+      const modal = document.getElementById('modal-new-emp');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleCustomSedeInput() {
+      // Reservado por si se amplían reglas por sede
+    }
+
+    function syncRefSalaryIfEmpty() {
+      const basico = document.getElementById('new-basico').value;
+      const refInput = document.getElementById('new-salario-ref');
+      if (!refInput.dataset.touched && basico) {
+        refInput.value = basico;
+      }
+      previewNewEmpCalc();
+    }
+
+    function previewNewEmpCalc() {
+      const iso = document.getElementById('new-ingreso').value;
+      const salRef = parseFloat(document.getElementById('new-salario-ref').value) || 0;
+      const saldoAnt = parseFloat(document.getElementById('new-saldo-ant').value) || 0;
+      const diasTom = parseFloat(document.getElementById('new-dias-tomados').value) || 0;
+
+      if (!iso) return;
+      const dmy = isoToDMY(iso);
+      const mock = evaluateEmployee({
+        ingreso: dmy,
+        saldoAnterior: saldoAnt,
+        diasTomados: diasTom,
+        salario_mensual_ref: salRef
+      });
+
+      document.getElementById('new-emp-preview-body').innerHTML = `
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Antigüedad al Corte</div>
+          <div class="font-bold font-mono-num text-white mt-0.5">${mock.antiguedad_anios} años (${mock.tramo_ley})</div>
+        </div>
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Derecho Anual L.G.T.</div>
+          <div class="font-bold font-mono-num text-emerald-400 mt-0.5">${mock.dias_derecho_anual} días hábiles</div>
+        </div>
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Próximo Aniversario</div>
+          <div class="font-bold font-mono-num text-amber-300 mt-0.5">${mock.proximo_aniversario} (en ${mock.dias_para_aniversario}d)</div>
+        </div>
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Salario Diario (Ref/30)</div>
+          <div class="font-bold font-mono-num text-white mt-0.5">${formatBs(mock.valorDia)}</div>
+        </div>
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Saldo Disponible Neto</div>
+          <div class="font-bold font-mono-num text-emerald-300 mt-0.5">${mock.saldoDisponible} días</div>
+        </div>
+        <div class="bg-slate-800/80 p-2.5 rounded-lg">
+          <div class="text-[10px] text-slate-400 uppercase">Provisión Financiera</div>
+          <div class="font-bold font-mono-num text-white mt-0.5">${formatBs(mock.pasivoPendiente)}</div>
+        </div>
+      `;
+    }
+
+    function submitNewEmployeeWithStay() {
+      const form = document.getElementById('form-new-emp');
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+      handleNewEmployeeSubmit(null, true);
+    }
+
+    function handleNewEmployeeSubmit(e, stayOpen = false) {
+      if (e) e.preventDefault();
+      const errEl = document.getElementById('new-emp-error');
+      errEl.classList.add('hidden');
+
+      const editIdRaw = document.getElementById('edit-emp-id').value;
+      const nombre = document.getElementById('new-nombre').value.trim();
+      const ci = document.getElementById('new-ci').value.trim().toUpperCase();
+      const depto = document.getElementById('new-depto').value;
+      const hrs = Number(document.getElementById('new-hrs').value);
+      const ingresoDMY = isoToDMY(document.getElementById('new-ingreso').value);
+      const cargo = document.getElementById('new-cargo').value.trim().toUpperCase();
+      const basico = parseFloat(document.getElementById('new-basico').value) || 0;
+      const salarioRef = parseFloat(document.getElementById('new-salario-ref').value) || basico;
+      const saldoAnterior = parseFloat(document.getElementById('new-saldo-ant').value) || 0;
+      const diasTomados = parseFloat(document.getElementById('new-dias-tomados').value) || 0;
+
+      // Validar C.I. duplicado en otros colaboradores
+      const duplicateCI = appState.employees.find(x =>
+        x.ci.replace(/\s+/g, '').toUpperCase() === ci.replace(/\s+/g, '') &&
+        String(x.id) !== editIdRaw
+      );
+      if (duplicateCI) {
+        errEl.textContent = `Ya existe un colaborador registrado con el C.I. ${ci} (${duplicateCI.nombre}).`;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (editIdRaw) {
+        // Edición de colaborador existente
+        const emp = appState.employees.find(x => x.id === Number(editIdRaw));
+        if (!emp) return;
+        emp.nombre = nombre;
+        emp.ci = ci;
+        emp.depto = depto;
+        emp.hrs = hrs;
+        emp.ingreso = ingresoDMY;
+        emp.cargo = cargo;
+        emp.basico = basico;
+        emp.total_ganado = salarioRef;
+        emp.salario_mensual_ref = salarioRef;
+        emp.salario_diario_bs = Number((salarioRef / 30).toFixed(2));
+        emp.saldoAnterior = saldoAnterior;
+        emp.diasTomados = diasTomados;
+
+        const ev = evaluateEmployee(emp);
+        pushAuditLog({
+          empName: emp.nombre,
+          sede: emp.depto,
+          type: 'EDICIÓN FICHA PERSONAL',
+          detail: `Ingreso: ${ingresoDMY} (${cargo})`,
+          days: ev.dias_derecho_anual,
+          resultingBalance: ev.saldoDisponible,
+          note: `Actualización de datos contractuales/salariales (N° ${emp.id}).`
+        });
+
+        saveState();
+        refreshAllViews();
+        closeNewEmployeeModal();
+        showToast(`Ficha de ${nombre} actualizada correctamente.`, 'emerald');
+        return;
+      }
+
+      const nextId = appState.employees.length > 0
+        ? Math.max(...appState.employees.map(x => x.id)) + 1
+        : 1;
+
+      const newEmp = {
+        id: nextId,
+        ci,
+        nombre,
+        cargo,
+        depto,
+        hrs,
+        ingreso: ingresoDMY,
+        basico,
+        total_ganado: salarioRef,
+        salario_mensual_ref: salarioRef,
+        salario_diario_bs: Number((salarioRef / 30).toFixed(2)),
+        saldoAnterior,
+        diasTomados
+      };
+
+      appState.employees.push(newEmp);
+      const ev = evaluateEmployee(newEmp);
+
+      pushAuditLog({
+        empName: newEmp.nombre,
+        sede: newEmp.depto,
+        type: 'INCORPORACIÓN DE PERSONAL',
+        detail: `Ingreso: ${ingresoDMY} (${cargo})`,
+        days: ev.dias_derecho_anual,
+        resultingBalance: ev.saldoDisponible,
+        note: `Alta registrada en plantilla CONGRE (${ev.tramo_ley} • ${formatBs(ev.pasivoPendiente)}).`
+      });
+
+      saveState();
+      refreshAllViews();
+
+      if (stayOpen) {
+        document.getElementById('form-new-emp').reset();
+        document.getElementById('new-saldo-ant').value = '0';
+        document.getElementById('new-dias-tomados').value = '0';
+        document.getElementById('new-emp-preview-body').innerHTML = `
+          <div class="col-span-full text-emerald-300">
+            ✓ <strong>${nombre}</strong> incorporado (N° ${nextId}). Puede registrar el siguiente trabajador ahora.
+          </div>
+        `;
+        showToast(`Trabajador N° ${nextId} (${nombre}) agregado. Listo para el siguiente.`, 'emerald');
+      } else {
+        closeNewEmployeeModal();
+        showToast(`Colaborador N° ${nextId} (${nombre}) incorporado a la base.`, 'emerald');
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL 3: IMPORTACIÓN MASIVA DE TRABAJADORES (CSV / EXCEL)
+    // -----------------------------------------------------------------------
+    function openBulkImportModal() {
+      document.getElementById('bulk-textarea').value = '';
+      document.getElementById('bulk-file-input').value = '';
+      parsedBulkRows = [];
+      renderBulkPreview();
+      const modal = document.getElementById('modal-bulk-import');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBulkImportModal() {
+      const modal = document.getElementById('modal-bulk-import');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function fillBulkSample() {
+      document.getElementById('bulk-textarea').value =
+        "Mamani Quispe Juan Carlos\t7845120 CB\tPROFESOR SECUNDARIA\tCochabamba\t01/02/2021\t6850.00\n" +
+        "Vaca Diez Sofia Elena\t6298741 SC\tAUXILIAR CONTABLE\tSanta Cruz\t15/03/2024\t4500.00";
+      parseBulkInput();
+    }
+
+    function handleBulkFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        document.getElementById('bulk-textarea').value = e.target.result || '';
+        parseBulkInput();
+      };
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseBulkInput() {
+      const raw = document.getElementById('bulk-textarea').value || '';
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      parsedBulkRows = [];
+
+      lines.forEach((line, idx) => {
+        // Detectar delimitador: tabulación, punto y coma o coma
+        const sep = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+        const cols = line.split(sep).map(c => c.replace(/^"|"$/g, '').trim());
+
+        // Omitir fila de encabezado si aplica
+        if (idx === 0 && cols[0] && /nombre/i.test(cols[0])) return;
+
+        const [nombre = '', ci = '', cargo = 'COLABORADOR', sedeRaw = 'Santa Cruz', ingreso = '', salRaw = '0'] = cols;
+        const sedeNorm = /cocha/i.test(sedeRaw) ? 'Cochabamba' : (/santa/i.test(sedeRaw) ? 'Santa Cruz' : (sedeRaw || 'Santa Cruz'));
+        const salNum = parseFloat(String(salRaw).replace(/[^0-9.]/g, '')) || 0;
+        const validDate = /^\d{2}\/\d{2}\/\d{4}$/.test(ingreso);
+
+        let error = '';
+        if (!nombre || !ci) error = 'Falta Nombre o C.I.';
+        else if (!validDate) error = 'Fecha inválida (use DD/MM/AAAA)';
+        else if (salNum <= 0) error = 'Total Ganado inválido';
+        else if (appState.employees.some(x => x.ci.replace(/\s+/g, '').toUpperCase() === ci.replace(/\s+/g, '').toUpperCase())) {
+          error = 'C.I. ya registrado';
+        }
+
+        const evalMock = validDate
+          ? evaluateEmployee({ ingreso, saldoAnterior: 0, diasTomados: 0, salario_mensual_ref: salNum })
+          : { dias_derecho_anual: 0 };
+
+        parsedBulkRows.push({
+          valid: !error,
+          error,
+          nombre,
+          ci: ci.toUpperCase(),
+          cargo: cargo.toUpperCase(),
+          depto: sedeNorm,
+          ingreso,
+          salario_mensual_ref: salNum,
+          derecho: evalMock.dias_derecho_anual
+        });
+      });
+
+      renderBulkPreview();
+    }
+
+    function renderBulkPreview() {
+      const tbody = document.getElementById('bulk-preview-tbody');
+      const badge = document.getElementById('bulk-summary-badge');
+      const btn = document.getElementById('btn-confirm-bulk');
+
+      const validCount = parsedBulkRows.filter(r => r.valid).length;
+      badge.textContent = `${validCount} válidos de ${parsedBulkRows.length} filas`;
+      btn.disabled = validCount === 0;
+
+      if (parsedBulkRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-6 text-center text-slate-400">Pegue filas o suba un archivo CSV para validar los registros.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = parsedBulkRows.map(r => `
+        <tr class="${r.valid ? 'bg-white' : 'bg-red-50/70'}">
+          <td class="py-2 px-3 whitespace-nowrap">
+            ${r.valid
+              ? '<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-[#059669]">Válido</span>'
+              : `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-red-100 text-[#DC2626]">${r.error}</span>`}
+          </td>
+          <td class="py-2 px-3 font-semibold text-[#0F172A]">${r.nombre || '—'}</td>
+          <td class="py-2 px-2 font-mono-num">${r.ci || '—'}</td>
+          <td class="py-2 px-2">${r.cargo}</td>
+          <td class="py-2 px-2">${r.depto}</td>
+          <td class="py-2 px-2 font-mono-num">${r.ingreso || '—'}</td>
+          <td class="py-2 px-2 text-center font-mono-num font-bold">${r.valid ? r.derecho + 'd' : '—'}</td>
+          <td class="py-2 px-3 text-right font-mono-num">${formatBs(r.salario_mensual_ref)}</td>
+        </tr>
+      `).join('');
+    }
+
+    function confirmBulkImport() {
+      const validRows = parsedBulkRows.filter(r => r.valid);
+      if (validRows.length === 0) return;
+
+      let nextId = appState.employees.length > 0
+        ? Math.max(...appState.employees.map(x => x.id)) + 1
+        : 1;
+
+      validRows.forEach(r => {
+        const emp = {
+          id: nextId++,
+          ci: r.ci,
+          nombre: r.nombre,
+          cargo: r.cargo,
+          depto: r.depto,
+          hrs: 8,
+          ingreso: r.ingreso,
+          basico: r.salario_mensual_ref,
+          total_ganado: r.salario_mensual_ref,
+          salario_mensual_ref: r.salario_mensual_ref,
+          salario_diario_bs: Number((r.salario_mensual_ref / 30).toFixed(2)),
+          saldoAnterior: 0,
+          diasTomados: 0
+        };
+        appState.employees.push(emp);
+      });
+
+      pushAuditLog({
+        empName: `IMPORTACIÓN MASIVA (${validRows.length} TRABAJADORES)`,
+        sede: 'CBBA / SCZ',
+        type: 'INCORPORACIÓN POR LOTE',
+        detail: `${validRows.length} altas validadas`,
+        days: validRows.reduce((s, r) => s + r.derecho, 0),
+        resultingBalance: appState.employees.map(evaluateEmployee).reduce((s, e) => s + e.saldoDisponible, 0),
+        note: `Incorporación por lote desde CSV/Excel: ${validRows.map(v => v.nombre).join(', ')}.`
+      });
+
+      saveState();
+      refreshAllViews();
+      closeBulkImportModal();
+      showToast(`Se incorporaron ${validRows.length} trabajadores nuevos a la plantilla.`, 'emerald');
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL 4: BAJA / ELIMINACIÓN DE TRABAJADOR
+    // -----------------------------------------------------------------------
+    function openDeleteEmpModal(empId) {
+      const emp = appState.employees.find(x => x.id === empId);
+      if (!emp) return;
+      pendingDeleteEmpId = empId;
+      document.getElementById('delete-emp-msg').innerHTML =
+        `¿Confirma retirar a <strong>${emp.nombre}</strong> (C.I. ${emp.ci} • ${emp.depto}) de la matriz activa? Esta acción quedará registrada en la Bitácora Auditable.`;
+      document.getElementById('delete-emp-reason').value = '';
+      const modal = document.getElementById('modal-delete-emp');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDeleteEmpModal() {
+      pendingDeleteEmpId = null;
+      const modal = document.getElementById('modal-delete-emp');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmDeleteEmployee() {
+      if (!pendingDeleteEmpId) return;
+      const idx = appState.employees.findIndex(x => x.id === pendingDeleteEmpId);
+      if (idx === -1) return;
+
+      const emp = appState.employees[idx];
+      const reason = document.getElementById('delete-emp-reason').value.trim() || 'Baja administrativa solicitada por RR.HH.';
+      const ev = evaluateEmployee(emp);
+
+      appState.employees.splice(idx, 1);
+
+      pushAuditLog({
+        empName: emp.nombre,
+        sede: emp.depto,
+        type: 'BAJA / RETIRO DE PERSONAL',
+        detail: `C.I. ${emp.ci} • ${emp.cargo}`,
+        days: ev.saldoDisponible,
+        resultingBalance: 0,
+        note: `Retiro de matriz: ${reason}`
+      });
+
+      saveState();
+      refreshAllViews();
+      closeDeleteEmpModal();
+      showToast(`Colaborador ${emp.nombre} retirado de la matriz activa.`, 'amber');
+    }
+
+    // -----------------------------------------------------------------------
+    // MODAL 5: RESTABLECER VALORES INICIALES
+    // -----------------------------------------------------------------------
+    function openResetModal() {
+      const modal = document.getElementById('modal-reset');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const modal = document.getElementById('modal-reset');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function confirmReset() {
+      localStorage.removeItem(STORAGE_KEY);
+      appState.employees = buildInitialEmployees();
+      appState.logs = JSON.parse(JSON.stringify(INITIAL_LOGS));
+      saveState();
+      refreshAllViews();
+      closeResetModal();
+      showToast('Base oficial CONGRE (52 colaboradores) restablecida al 26/11/2026.', 'emerald');
+    }
+
+    // -----------------------------------------------------------------------
+    // NOTIFICACIONES TOAST
+    // -----------------------------------------------------------------------
+    function showToast(msg, tone = 'emerald') {
+      const box = document.getElementById('toast-container');
+      const item = document.createElement('div');
+      const bgClass = tone === 'amber' ? 'bg-amber-950 border-amber-700' : 'bg-[#0F172A] border-slate-700';
+      item.className = `${bgClass} text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-xl border flex items-center gap-2.5 pointer-events-auto transition-all`;
+      item.innerHTML = `
+        <span class="w-2 h-2 rounded-full ${tone === 'amber' ? 'bg-amber-400' : 'bg-emerald-400'}"></span>
+        <span>${msg}</span>
+      `;
+      box.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(6px)';
+        setTimeout(() => item.remove(), 220);
+      }, 3000);
+    }
+
+    // Inicialización
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      refreshAllViews();
+    });
+  </script>
+</body>
+</html>
